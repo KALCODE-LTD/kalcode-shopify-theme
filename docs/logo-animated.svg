@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7.64 1.25" width="611" height="100" font-family="'Open Sans','Arial Black',Arial,sans-serif" font-weight="800">
+<style>
+text{font-size:1px;fill:#0a0a0a;dominant-baseline:hanging}
+#cur{fill:#3d3dff;animation:cur 5.99s steps(1) infinite, blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes cur{0.00%{transform:translateX(0)}6.68%{transform:translateX(0.60em)}8.51%{transform:translateX(1.32em)}10.35%{transform:translateX(2.04em)}12.19%{transform:translateX(2.76em)}14.02%{transform:translateX(3.48em)}15.86%{transform:translateX(4.20em)}17.70%{transform:translateX(4.92em)}19.53%{transform:translateX(5.64em)}21.37%{transform:translateX(6.14em)}23.21%{transform:translateX(6.74em)}64.94%{transform:translateX(6.74em)}65.03%{transform:translateX(5.64em)}65.11%{transform:translateX(4.92em)}66.28%{transform:translateX(4.20em)}67.45%{transform:translateX(3.48em)}68.61%{transform:translateX(2.76em)}69.78%{transform:translateX(2.04em)}70.95%{transform:translateX(1.32em)}72.12%{transform:translateX(0.60em)}100.00%{transform:translateX(0.60em)}}
+#tail{animation:tail 5.99s steps(1) infinite}
+@keyframes tail{0.00%,65.03%{transform:translateX(0)}65.11%{transform:translateX(-0.72em)}66.28%{transform:translateX(-1.44em)}67.45%{transform:translateX(-2.16em)}68.61%{transform:translateX(-2.88em)}69.78%{transform:translateX(-3.60em)}70.95%{transform:translateX(-4.32em)}72.12%{transform:translateX(-5.04em)}100.00%{transform:translateX(-5.04em)}}
+#c0{animation:k0 5.99s steps(1) infinite}@keyframes k0{0%,6.68%{opacity:0}6.68%,100%{opacity:1}}#c1{animation:k1 5.99s steps(1) infinite}@keyframes k1{0%,8.51%{opacity:0}8.52%,72.12%{opacity:1}72.12%,100%{opacity:0}}#c2{animation:k2 5.99s steps(1) infinite}@keyframes k2{0%,10.35%{opacity:0}10.35%,70.95%{opacity:1}70.95%,100%{opacity:0}}#c3{animation:k3 5.99s steps(1) infinite}@keyframes k3{0%,12.19%{opacity:0}12.19%,69.78%{opacity:1}69.78%,100%{opacity:0}}#c4{animation:k4 5.99s steps(1) infinite}@keyframes k4{0%,14.02%{opacity:0}14.03%,68.61%{opacity:1}68.62%,100%{opacity:0}}#c5{animation:k5 5.99s steps(1) infinite}@keyframes k5{0%,15.86%{opacity:0}15.86%,67.45%{opacity:1}67.45%,100%{opacity:0}}#c6{animation:k6 5.99s steps(1) infinite}@keyframes k6{0%,17.70%{opacity:0}17.70%,66.28%{opacity:1}66.28%,100%{opacity:0}}#c7{animation:k7 5.99s steps(1) infinite}@keyframes k7{0%,19.53%{opacity:0}19.53%,65.11%{opacity:1}65.11%,100%{opacity:0}}#c8{animation:k8 5.99s steps(1) infinite}@keyframes k8{0%,21.37%{opacity:0}21.37%,100%{opacity:1}}#c9{animation:k9 5.99s steps(1) infinite}@keyframes k9{0%,23.21%{opacity:0}23.21%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){text,#cur{animation:none!important;opacity:1}#c1,#c2,#c3,#c4,#c5,#c6,#c7{opacity:0}#tail{transform:translateX(-5.04em)}}
+</style>
+<g>
+<text id="c0" x="0.00" y="0.08">&lt;</text>
+<text id="c1" x="0.60" y="0.08">K</text><text id="c2" x="1.32" y="0.08">A</text><text id="c3" x="2.04" y="0.08">L</text><text id="c4" x="2.76" y="0.08">C</text><text id="c5" x="3.48" y="0.08">O</text><text id="c6" x="4.20" y="0.08">D</text><text id="c7" x="4.92" y="0.08">E</text>
+<g id="tail"><text id="c8" x="5.64" y="0.08">/</text><text id="c9" x="6.14" y="0.08">&gt;</text></g>
+<rect id="cur" x="0.04" y="0.12" width="0.5" height="1"/>
+</g>
+</svg>
