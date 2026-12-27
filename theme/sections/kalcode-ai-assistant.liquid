@@ -1,0 +1,211 @@
+{% comment %}
+  KALCODE AI product assistant
+  A search-style box that answers questions about the store's products only.
+  Talks to the Cloudflare Worker endpoint set in the section settings.
+{% endcomment %}
+
+{% liquid
+  assign endpoint = section.settings.endpoint | strip
+  assign name = section.settings.assistant_name | default: 'KALCODE'
+  assign chips = section.settings.suggestions | split: '|'
+%}
+
+<div class="section section--{{ section.settings.section_width }}" style="padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;">
+  <kalcode-assistant
+    class="kai"
+    data-endpoint="{{ endpoint | escape }}"
+    data-name="{{ name | escape }}"
+    data-shop="{{ shop.permanent_domain }}"
+    data-currency="{{ cart.currency.iso_code }}"
+  >
+    {% if section.settings.heading != blank %}
+      <h2 class="kai__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.subheading != blank %}
+      <p class="kai__sub">{{ section.settings.subheading }}</p>
+    {% endif %}
+
+    <form class="kai__form" ref="form" autocomplete="off">
+      <span class="kai__icon" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+      <input
+        class="kai__input"
+        ref="input"
+        type="text"
+        name="q"
+        placeholder="{{ section.settings.placeholder | escape }}"
+        aria-label="Ask about our products"
+        maxlength="500"
+        required
+      >
+      <button class="kai__send button" type="submit" aria-label="Ask">
+        {{ section.settings.button_label }}
+      </button>
+    </form>
+
+    {% if chips.size > 0 and section.settings.suggestions != blank %}
+      <div class="kai__chips" ref="chips">
+        {% for chip in chips %}
+          {% assign c = chip | strip %}
+          {% if c != blank %}
+            <button type="button" class="kai__chip" data-q="{{ c | escape }}">{{ c }}</button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="kai__thread" ref="thread" aria-live="polite" hidden></div>
+
+    {% if endpoint == blank and request.design_mode %}
+      <p class="kai__notice">Set the assistant endpoint URL in this section's settings to activate it.</p>
+    {% endif %}
+  </kalcode-assistant>
+</div>
+
+<script>
+  (function () {
+    if (customElements.get('kalcode-assistant')) return;
+
+    class KalcodeAssistant extends HTMLElement {
+      connectedCallback() {
+        this.endpoint = this.dataset.endpoint;
+        this.name = this.dataset.name;
+        this.history = [];
+        this.form = this.querySelector('[ref="form"]');
+        this.input = this.querySelector('[ref="input"]');
+        this.thread = this.querySelector('[ref="thread"]');
+        this.form.addEventListener('submit', (e) => { e.preventDefault(); this.ask(this.input.value); });
+        this.querySelectorAll('.kai__chip').forEach((b) =>
+          b.addEventListener('click', () => { this.input.value = b.dataset.q; this.ask(b.dataset.q); })
+        );
+      }
+
+      esc(s) { return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+      bubble(role, html) {
+        const el = document.createElement('div');
+        el.className = 'kai__msg kai__msg--' + role;
+        el.innerHTML = html;
+        this.thread.hidden = false;
+        this.thread.appendChild(el);
+        el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return el;
+      }
+
+      renderAnswer(data) {
+        const text = this.esc(data.answer).replace(/\n/g, '<br>');
+        let cards = '';
+        if (Array.isArray(data.products) && data.products.length) {
+          cards = '<div class="kai__cards">' + data.products.map((p) => `
+            <a class="kai__card" href="${this.esc(p.url)}">
+              ${p.image ? `<img src="${this.esc(p.image)}" alt="" loading="lazy">` : ''}
+              <span class="kai__card-title">${this.esc(p.title)}</span>
+              ${p.price ? `<span class="kai__card-price">${this.esc(p.price)}</span>` : ''}
+            </a>`).join('') + '</div>';
+        }
+        return `<span class="kai__who">${this.esc(this.name)}</span>${text}${cards}`;
+      }
+
+      async ask(q) {
+        q = (q || '').trim();
+        if (!q) return;
+        if (!this.endpoint) {
+          this.bubble('bot', `<span class="kai__who">${this.esc(this.name)}</span>The assistant isn't connected yet. Please check back soon.`);
+          return;
+        }
+        this.bubble('user', this.esc(q));
+        this.input.value = '';
+        this.input.disabled = true;
+        const pending = this.bubble('bot', `<span class="kai__who">${this.esc(this.name)}</span><span class="kai__dots"><i></i><i></i><i></i></span>`);
+
+        try {
+          const res = await fetch(this.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: q, history: this.history.slice(-8) }),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          pending.innerHTML = this.renderAnswer(data);
+          this.history.push({ role: 'user', content: q }, { role: 'assistant', content: data.answer || '' });
+        } catch (err) {
+          pending.innerHTML = `<span class="kai__who">${this.esc(this.name)}</span>Sorry, something went wrong. Please try again in a moment.`;
+        } finally {
+          this.input.disabled = false;
+          this.input.focus();
+        }
+      }
+    }
+    customElements.define('kalcode-assistant', KalcodeAssistant);
+  })();
+</script>
+
+{% stylesheet %}
+  .kai { display: block; max-width: 48rem; margin-inline: auto; font-family: var(--font-body--family); }
+  .kai__heading { font-family: var(--font-h2--family); font-size: var(--font-h2--size); text-align: center; margin: 0 0 var(--margin-xs); }
+  .kai__sub { text-align: center; opacity: var(--opacity-subdued-text); margin: 0 0 var(--margin-2xl); }
+
+  .kai__form {
+    display: flex; align-items: center; gap: var(--gap-xs);
+    padding: var(--padding-2xs) var(--padding-2xs) var(--padding-2xs) var(--padding-lg);
+    border: var(--style-border-width-inputs) solid var(--color-input-border, var(--border-color));
+    border-radius: 999px;
+    background: var(--color-background);
+  }
+  .kai__form:focus-within { box-shadow: var(--input-box-shadow-focus); }
+  .kai__icon { display: inline-flex; width: var(--icon-size-sm); opacity: 0.7; }
+  .kai__icon svg { width: 100%; height: auto; }
+  .kai__input {
+    flex: 1; min-width: 0; border: 0; background: transparent; outline: none;
+    font: inherit; font-size: var(--font-size--md); color: inherit; padding: var(--padding-sm) 0;
+  }
+  .kai__send { border-radius: 999px; padding-block: var(--padding-sm); }
+
+  .kai__chips { display: flex; flex-wrap: wrap; gap: var(--gap-xs); justify-content: center; margin-top: var(--margin-lg); }
+  .kai__chip {
+    font: inherit; font-size: var(--font-size--sm); cursor: pointer;
+    padding: var(--padding-xs) var(--padding-md); border-radius: 999px;
+    border: 1px solid var(--border-color); background: transparent; color: inherit;
+  }
+  .kai__chip:hover { background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+
+  .kai__thread { display: flex; flex-direction: column; gap: var(--gap-md); margin-top: var(--margin-2xl); }
+  .kai__msg { max-width: 85%; padding: var(--padding-md) var(--padding-lg); border-radius: var(--style-border-radius-lg); line-height: var(--line-height--body-normal); }
+  .kai__msg--user { align-self: flex-end; background: var(--color-foreground); color: var(--color-background); }
+  .kai__msg--bot { align-self: flex-start; background: rgb(var(--color-foreground-rgb) / var(--opacity-5)); }
+  .kai__who { display: block; font-size: var(--font-size--2xs); letter-spacing: var(--letter-spacing-sm); text-transform: uppercase; opacity: 0.6; margin-bottom: var(--margin-2xs); }
+
+  .kai__cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--gap-sm); margin-top: var(--margin-md); }
+  .kai__card { display: flex; flex-direction: column; gap: var(--gap-2xs); text-decoration: none; color: inherit; font-size: var(--font-size--sm); }
+  .kai__card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--style-border-radius-sm); background: var(--color-background); }
+  .kai__card-title { font-weight: 500; }
+  .kai__card-price { opacity: 0.7; }
+
+  .kai__dots i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: currentColor; opacity: 0.4; animation: kai-blink 1.2s infinite; }
+  .kai__dots i:nth-child(2) { animation-delay: 0.2s; }
+  .kai__dots i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes kai-blink { 0%, 80%, 100% { opacity: 0.3 } 40% { opacity: 1 } }
+
+  .kai__notice { margin-top: var(--margin-lg); font-size: var(--font-size--sm); color: var(--color-error); text-align: center; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "AI product assistant",
+  "tag": "section",
+  "settings": [
+    { "type": "url", "id": "endpoint", "label": "Assistant endpoint URL", "info": "The URL of your deployed Cloudflare Worker, e.g. https://kalcode-assistant.you.workers.dev" },
+    { "type": "text", "id": "assistant_name", "label": "Assistant name", "default": "KALCODE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ask us anything about our products" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Sizes, materials, custom options, delivery — the assistant knows our catalogue." },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "e.g. Can I customise the colour?" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Ask" },
+    { "type": "text", "id": "suggestions", "label": "Suggested questions", "info": "Separate with |", "default": "What can I customise?|What's your best seller?|Which one is best as a gift?" },
+    { "type": "select", "id": "section_width", "label": "Width", "options": [
+      { "value": "page-width", "label": "Page" }, { "value": "full-width", "label": "Full" }
+    ], "default": "page-width" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "presets": [ { "name": "AI product assistant", "category": "Products" } ]
+}
+{% endschema %}

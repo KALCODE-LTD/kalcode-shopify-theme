@@ -1,0 +1,225 @@
+<!doctype html>
+<html
+  {% if request.design_mode %}
+    class="shopify-design-mode"
+  {% endif %}
+  lang="{{ request.locale.iso_code }}"
+>
+  <head>
+    {%- if settings.favicon != blank -%}
+      <link
+        rel="icon"
+        type="image/png"
+        href="{{ settings.favicon | image_url: width: 32, height: 32 }}"
+      >
+    {%- endif -%}
+
+    {% comment %} This a way to wait for main content to load when navigating to a new page so that the view transitions can work consistently {% endcomment %}
+    {% if settings.transition_to_main_product or settings.page_transition_enabled %}
+      <link
+        rel="expect"
+        href="#MainContent"
+        blocking="render"
+        id="view-transition-render-blocker"
+      >
+    {% endif %}
+
+    {%- render 'meta-tags' -%}
+    {%- render 'stylesheets' -%}
+    {%- render 'fonts' -%}
+    {%- render 'scripts' -%}
+    {%- render 'theme-styles-variables' -%}
+    {%- render 'color-palette' -%}
+
+    {% if request.design_mode %}
+      {%- render 'theme-editor' -%}
+    {% endif %}
+
+    {{ content_for_header }}
+    {% comment %} Organization structured data is emitted by the "Story: FAQ + SEO schema" section to avoid duplicate entities. {% endcomment %}
+
+    <style>
+      /* KALCODE header menu: white background + black text at rest; inverted (black pill,
+         white text) on hover / keyboard focus / while its mega-menu is open. Site-wide. */
+      .menu-list__link .menu-list__link-title {
+        display: inline-block;
+        padding-block: 0.45rem;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+      .menu-list__list-item:not([slot='overflow']) .menu-list__link:hover .menu-list__link-title,
+      .menu-list__list-item:not([slot='overflow']) .menu-list__link:focus-visible .menu-list__link-title,
+      .menu-list__list-item:not([slot='overflow']):has([aria-expanded='true']) > .menu-list__link .menu-list__link-title {
+        background-color: #0a0a0a;
+        color: #ffffff !important;
+      }
+    </style>
+  </head>
+
+  <body class="page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+    {% render 'skip-to-content-link', href: '#MainContent', text: 'accessibility.skip_to_text' %}
+
+    {% render 'chat-drawer' %}
+
+    <div class="page-wrapper">
+      <div id="header-group">
+        {% sections 'header-group' %}
+      </div>
+
+      <script>
+        // Inline header height and menu style calculations to prevent layout shift
+        // Note: Updates in calculateHeaderGroupHeight(), updateTransparentHeaderOffset() and setHeaderMenuStyle() utilities.js should be kept in sync with this function
+        (function setHeaderHeighCustomProperties() {
+          const header = document.querySelector('header-component');
+          const headerGroup = document.querySelector('#header-group');
+          const hasHeaderSection = headerGroup?.querySelector('.header-section');
+
+          if (!header || !headerGroup) return;
+
+          const headerTopRow = header.querySelector('.header__row--top');
+          const headerHeight = header.offsetHeight;
+
+          let headerGroupHeight = 0;
+          const children = headerGroup.children;
+          for (let i = 0; i < children.length; i++) {
+            const element = children[i];
+            if (element === header || !(element instanceof HTMLElement)) continue;
+            headerGroupHeight += element.offsetHeight;
+          }
+
+          if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
+            headerGroupHeight += headerHeight;
+          }
+
+          document.body.style.setProperty('--header-height', `${headerHeight}px`);
+          document.body.style.setProperty('--header-group-height', `${headerGroupHeight}px`);
+
+          if (headerTopRow) {
+            window.requestAnimationFrame(function () {
+              document.body.style.setProperty('--top-row-height', `${headerTopRow.offsetHeight}px`);
+            });
+          }
+
+          if (!hasHeaderSection || !header?.hasAttribute('transparent')) {
+            document.body.style.setProperty('--transparent-header-offset-boolean', '0');
+            return;
+          }
+
+          const hasImmediateSection = hasHeaderSection.nextElementSibling?.classList.contains('shopify-section');
+
+          const shouldApplyOffset = !hasImmediateSection ? '1' : '0';
+          document.body.style.setProperty('--transparent-header-offset-boolean', shouldApplyOffset);
+        })();
+
+        (function setHeaderMenuStyle() {
+          const headerComponent = document.querySelector('#header-component');
+          if (headerComponent) {
+            const isTouchDevice = 'ontouchstart' in window && navigator.maxTouchPoints > 0;
+            const overflowList = headerComponent?.querySelector('overflow-list');
+            const hasReachedMinimum = overflowList && overflowList.hasAttribute('minimum-reached');
+            headerComponent.dataset.menuStyle = isTouchDevice || hasReachedMinimum ? 'drawer' : 'menu';
+          }
+        })();
+      </script>
+
+      <main
+        id="MainContent"
+        class="content-for-layout"
+        role="main"
+        data-page-transition-enabled="{{ settings.page_transition_enabled }}"
+        data-product-transition="{{ settings.transition_to_main_product }}"
+        data-template="{{ template }}"
+      >
+        {{ content_for_layout }}
+      </main>
+
+      <footer>
+        {% sections 'footer-group' %}
+      </footer>
+    </div>
+
+    {% render 'cart-drawer', render_wrapper: true %}
+    {% render 'theme-drawer' %}
+
+    {% render 'search-modal' %}
+
+    {% if settings.quick_add or settings.mobile_quick_add %}
+      {% render 'quick-add-modal' %}
+    {% endif %}
+
+    <style>
+      /* Fixed-width digits so scrambled text never shifts width on hover */
+      .scramble-frozen { font-variant-numeric: tabular-nums !important; }
+    </style>
+
+    <script>
+      (function () {
+        /* --- IN-PLACE TEXT SCRAMBLER (scoped: short, single-line UI text only) --- */
+        var SKIP = '.story, .kai, .fcta, .faq, .pm, .mq, .spiral, .rte, .text-block, [data-no-scramble], input, textarea, select';
+        var MAX_LEN = 40;
+
+        class InPlaceScrambler {
+          constructor(el) { this.el = el; }
+          setText(originalText) {
+            this.originalText = originalText;
+            this.letters = originalText.replace(/\s/g, '').split('');
+            var length = originalText.length;
+            this.queue = [];
+            for (var i = 0; i < length; i++) {
+              var to = originalText[i];
+              if (/\s/.test(to)) { this.queue.push({ to: to, start: 0, end: 0 }); continue; }
+              var start = Math.floor(Math.random() * 6);
+              var end = start + Math.floor(Math.random() * 8) + 6;
+              this.queue.push({ to: to, start: start, end: end });
+            }
+            cancelAnimationFrame(this.frameRequest);
+            this.frame = 0;
+            var self = this;
+            return new Promise(function (resolve) { self.resolve = resolve; self.update(); });
+          }
+          update() {
+            var output = '', complete = 0;
+            for (var i = 0; i < this.queue.length; i++) {
+              var q = this.queue[i];
+              if (/\s/.test(q.to)) { complete++; output += q.to; continue; }
+              if (this.frame >= q.end) { complete++; output += q.to; }
+              else if (this.frame >= q.start) { output += this.letters[Math.floor(Math.random() * this.letters.length)]; }
+              else { output += q.to; }
+            }
+            this.el.textContent = output;
+            if (complete === this.queue.length) { this.el.textContent = this.originalText; this.resolve(); }
+            else { this.frameRequest = requestAnimationFrame(this.update.bind(this)); this.frame++; }
+          }
+        }
+
+        function eligible(target) {
+          if (!target || target.dataset.scrambleReady) return false;
+          if (target.closest(SKIP)) return false;
+          if (target.children.length > 0 && !target.classList.contains('scramble-text')) return false;
+          if (target.querySelector('img, svg')) return false;
+          var text = (target.textContent || '').trim();
+          if (!text || text.length < 2) return false;
+          if (!target.classList.contains('scramble-text') && (text.length > MAX_LEN || /\n/.test(text))) return false;
+          /* only single-line elements: if it wraps, leave it alone */
+          var lh = parseFloat(getComputedStyle(target).lineHeight) || 0;
+          if (lh && target.getBoundingClientRect().height > lh * 1.6) return false;
+          return true;
+        }
+
+        function initTextEffects() {
+          document.body.addEventListener('mouseover', function (event) {
+            var target = event.target.closest('a, button, h1, h2, h3, h4, h5, span, .scramble-text');
+            if (!eligible(target)) return;
+            var originalText = target.textContent.trim();
+            target.dataset.scrambleReady = 'true';
+            target.classList.add('scramble-frozen');
+            var scrambler = new InPlaceScrambler(target), isRunning = false;
+            var run = function () { if (isRunning) return; isRunning = true; scrambler.setText(originalText).then(function () { isRunning = false; }); };
+            target.addEventListener('mouseenter', run);
+            run();
+          });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTextEffects); else initTextEffects();
+      })();
+    </script>
+  </body>
+</html>

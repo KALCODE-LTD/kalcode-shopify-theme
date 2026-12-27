@@ -1,0 +1,26 @@
+name = "kalcode-assistant"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+[vars]
+SHOP_DOMAIN = "5804d3-d8.myshopify.com"
+ASSISTANT_NAME = "KALCODE"
+# Add your custom domain here too if you have one, e.g. "https://5804d3-d8.myshopify.com,https://www.kalcode.com"
+ALLOWED_ORIGINS = "https://5804d3-d8.myshopify.com"
+# Optional: also send every lead to a webhook (Zapier / Make / your own API)
+# LEAD_WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/..."
+SERVICES_CONTEXT = """
+KALCODE — Computer Systems & Communication Equipment Software Design. Dubai-based custom software development and IT services company.
+Partners: Google Partner, Google Cloud Partner, Microsoft Partner, Adobe Partner, Shopify Partner.
+
+What we build:
+- ERP systems for service-based companies (quotes, contracts, field jobs, timesheets, invoicing, accounting, role-based dashboards) and trading companies (purchase-to-pay, order-to-cash, multi-warehouse inventory, landed cost, multi-currency, barcode stock moves, margin reporting). Typically Odoo-based with custom modules, PostgreSQL, Docker, REST integrations.
+- CRM with pipeline automation: lead capture from web/WhatsApp/email, scoring, automated follow-ups, support desk with SLAs, connected to ERP.
+- Mobile apps (Android + iOS), e.g. Oukul: AI food-surplus sharing app connecting restaurants/shops/households with people nearby; AI matching, pickup-window prediction, food-safety timing. Flutter, Firebase, ML, geolocation, push, real-time sync.
+- AI agents and automation for back-office work; LLM/RAG pipelines; agentic integrations between ERP and e-commerce.
+- Cloud infrastructure, CI/CD, DevOps, security hardening, monitoring; IT systems support; digital transformation consulting; tech talent recruitment.
+
+How we work: Strategy (discovery, scope, architecture) -> Pre-production (design system, clickable prototype, sprint plan) -> Post-production (engineering, QA/security, CI/CD deployment) -> Public (go-live, adoption, growth), with KPI/ROI dashboards.
+Typical timelines: CRM 6-10 weeks; ERP 3-6 months depending on modules; mobile app MVP 8-14 weeks. Exact quotes come from the team after a discovery call.
+Contact: WhatsApp https://wa.me/447471921462. First response within one working day.
+"""

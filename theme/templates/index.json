@@ -1,0 +1,280 @@
+{
+  "sections": {
+    "void": {
+      "type": "story-void",
+      "settings": {
+        "progress_bar": true,
+        "hero_visual": "build",
+        "kicker_1": "Chapter 0",
+        "heading_1": "An idea has no life.",
+        "text_1": "It lives in a notebook, a whiteboard, or a late-night note to yourself.",
+        "heading_2": "KALCODE gives it one.",
+        "heading_3": "From wireframe to working product.",
+        "text_3": "For enterprises and growing businesses alike.",
+        "label_1": "Data",
+        "label_2": "Services & APIs",
+        "label_3": "Interface",
+        "scroll_hint": "Scroll",
+        "bg": "#000000",
+        "fg": "#ffffff"
+      }
+    },
+    "strategy": {
+      "type": "story-stage",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Discovery", "text": "Goals, users, constraints and what success looks like." } },
+        "c2": { "type": "card", "settings": { "title": "Scope & roadmap", "text": "A phased plan with a budget you can defend." } },
+        "c3": { "type": "card", "settings": { "title": "Architecture", "text": "Stack, integrations and security decided up front." } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "number": "01",
+        "kicker": "Strategy",
+        "heading": "First, we make the idea make sense.",
+        "text": "Discovery workshops, market and technical feasibility, a scope you can sign off on and an architecture that will still be right in three years.",
+        "visual": "blueprint",
+        "flip": false,
+        "bg": "#07070b",
+        "fg": "#ffffff"
+      }
+    },
+    "preprod": {
+      "type": "story-stage",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Design system", "text": "Brand, components and accessibility baked in." } },
+        "c2": { "type": "card", "settings": { "title": "Clickable prototype", "text": "Real flows in front of real users before a line of code." } },
+        "c3": { "type": "card", "settings": { "title": "Sprint plan", "text": "Two-week increments with demos you can react to." } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "number": "02",
+        "kicker": "Pre-production",
+        "heading": "Then it gets a face, a voice, a plan.",
+        "text": "UX research, interface design and a working prototype — so the first thing your customers touch is already the right thing.",
+        "visual": "colour",
+        "flip": true,
+        "bg": "#0f0f17",
+        "fg": "#ffffff"
+      }
+    },
+    "postprod": {
+      "type": "story-stage",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Engineering", "text": "Clean, tested code on a modern stack." } },
+        "c2": { "type": "card", "settings": { "title": "QA & security", "text": "Automated tests, penetration checks, compliance." } },
+        "c3": { "type": "card", "settings": { "title": "Deployment", "text": "CI/CD pipelines, cloud infrastructure, monitoring." } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "number": "03",
+        "kicker": "Post-production",
+        "heading": "We build it, break it, harden it.",
+        "text": "Agile engineering with a release pipeline that ships safely every week — not a big-bang launch you have to pray over.",
+        "visual": "code",
+        "flip": false,
+        "bg": "#0b0b10",
+        "fg": "#ffffff"
+      }
+    },
+    "public": {
+      "type": "story-stage",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Go-live", "text": "Zero-downtime launch with rollback ready." } },
+        "c2": { "type": "card", "settings": { "title": "Adoption", "text": "Onboarding, training and support for your team." } },
+        "c3": { "type": "card", "settings": { "title": "Growth", "text": "Analytics, iteration and new features on a cadence." } }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {
+        "number": "04",
+        "kicker": "Public",
+        "heading": "And the world gets to meet it.",
+        "text": "Launch day is a beginning. We stay on for adoption, scale and the next release.",
+        "visual": "launch",
+        "flip": true,
+        "bg": "#111120",
+        "fg": "#ffffff"
+      }
+    },
+    "projects": {
+      "type": "story-projects",
+      "blocks": {
+        "p1": { "type": "project", "settings": { "type": "ERP · Service companies", "title": "End-to-end ERP for service businesses", "text": "Quotes, contracts, field jobs, timesheets, invoicing and accounting in one system — replacing spreadsheets and three disconnected tools. Role-based dashboards for owners, managers and technicians.", "tags": "Odoo, Python, PostgreSQL, REST APIs, Docker, Microsoft 365 integration, Audit trails", "platforms": "Web · Cloud · Mobile-responsive", "c1": "#141420", "c2": "#7c8cff" } },
+        "p2": { "type": "project", "settings": { "type": "ERP · Trading & distribution", "title": "Trading ERP with multi-warehouse inventory", "text": "Purchase-to-pay and order-to-cash flows, landed-cost tracking, multi-currency, barcode-driven stock moves and real-time margin reporting across branches.", "tags": "Odoo, PostgreSQL, Multi-currency, Barcode/RFID, Power BI, EDI & SAP integrations", "platforms": "Web · Cloud · Handheld scanners", "c1": "#121a18", "c2": "#7cffd4" } },
+        "p3": { "type": "project", "settings": { "type": "CRM · Sales & support", "title": "CRM with pipeline automation", "text": "Lead capture from web, WhatsApp and email, scoring, automated follow-ups and a support desk with SLAs — connected to the ERP so sales sees stock and finance sees deals.", "tags": "Odoo CRM, HubSpot & Salesforce sync, WhatsApp Business API, Twilio, Webhooks, SLA engine", "platforms": "Web · Mobile", "c1": "#1a1416", "c2": "#ff9cc0" } },
+        "p4": { "type": "project", "settings": { "type": "AI · Consumer app", "title": "Oukul — AI food-surplus sharing app", "text": "Connects restaurants, shops and households with surplus food to people nearby before it goes to waste. AI matches supply to demand, predicts pickup windows and flags food-safety timing. Live on Android and iOS.", "tags": "Flutter, Firebase, Google Maps Platform, TensorFlow Lite, Push notifications, App Store & Google Play", "platforms": "Android · iOS", "c1": "#0f1a12", "c2": "#7cffa0" } },
+        "p5": { "type": "project", "settings": { "type": "E-commerce · Retail", "title": "Shopify storefronts with ERP-synced inventory", "text": "Custom Shopify and Shopify Plus themes, headless storefronts, B2B price lists and two-way inventory/order sync with the client's ERP and accounting.", "tags": "Shopify Plus, Liquid, Hydrogen/React, Stripe, Klaviyo, Odoo connector, Google Analytics 4", "platforms": "Web · Mobile web", "c1": "#1a1710", "c2": "#ffd47c" } },
+        "p6": { "type": "project", "settings": { "type": "SaaS · Multi-tenant platform", "title": "Subscription SaaS for facility management", "text": "Tenant isolation, role-based access, subscription billing, white-label branding and a public API — built to onboard hundreds of companies without a single manual step.", "tags": "Next.js, Node.js, PostgreSQL, Stripe Billing, OAuth 2.0/SSO, AWS, Kubernetes, Terraform", "platforms": "Web · API", "c1": "#111a1a", "c2": "#7cf0ff" } },
+        "p7": { "type": "project", "settings": { "type": "Fintech · Payments", "title": "Payment collection & reconciliation platform", "text": "Card, wallet and bank-transfer collection with automated reconciliation against invoices, PCI-aware architecture and finance-team dashboards.", "tags": "Stripe, Network International, .NET, Azure, Azure Key Vault, Power BI", "platforms": "Web · Mobile", "c1": "#1a1214", "c2": "#ff7c9c" } },
+        "p8": { "type": "project", "settings": { "type": "Healthcare · Clinics", "title": "Clinic management & patient app", "text": "Appointments, EMR, e-prescriptions, insurance claims and a patient app with reminders — with encryption, audit logs and role-based access throughout.", "tags": "React, .NET, SQL Server, FHIR APIs, Azure, Flutter patient app, Twilio SMS", "platforms": "Web · Android · iOS", "c1": "#101a16", "c2": "#7cffd4" } },
+        "p9": { "type": "project", "settings": { "type": "Logistics · IoT", "title": "Fleet & delivery tracking with IoT telematics", "text": "Live vehicle tracking, route optimisation, proof-of-delivery and driver apps, ingesting telematics from GPS/OBD devices into a real-time operations dashboard.", "tags": "Flutter, Node.js, MQTT, Google Maps Platform, TimescaleDB, Google Cloud Pub/Sub", "platforms": "Web · Android · IoT", "c1": "#161a10", "c2": "#c8ff7c" } },
+        "p10": { "type": "project", "settings": { "type": "AI · Agents & automation", "title": "AI agents for back-office work", "text": "Agents that read emails and documents, draft replies, create ERP records, chase approvals and reconcile data — with human-in-the-loop controls and full audit trails.", "tags": "Anthropic Claude, OpenAI, Gemini, RAG pipelines, LangGraph, Python, Odoo & Microsoft 365 connectors", "platforms": "Cloud · Web", "c1": "#151020", "c2": "#c07cff" } },
+        "p11": { "type": "project", "settings": { "type": "Data · BI & analytics", "title": "Company-wide data platform & dashboards", "text": "Warehouse consolidating ERP, CRM, e-commerce and marketing data into governed models and executive dashboards refreshed every hour.", "tags": "BigQuery, dbt, Airflow, Power BI, Looker Studio, Google Cloud", "platforms": "Web", "c1": "#1a1810", "c2": "#ffd47c" } },
+        "p12": { "type": "project", "settings": { "type": "Cloud · Infrastructure", "title": "Cloud migration, DevOps & security hardening", "text": "Lift-and-modernise migrations to Azure, AWS and Google Cloud with CI/CD, infrastructure as code, monitoring, backups and security baselines — plus ongoing managed IT support.", "tags": "Microsoft Azure, AWS, Google Cloud, Docker, Kubernetes, Terraform, GitHub Actions, Grafana, Microsoft Defender", "platforms": "Cloud", "c1": "#101018", "c2": "#ffffff" } },
+        "p13": { "type": "project", "settings": { "type": "Next", "title": "Your project here", "text": "Websites and brand platforms, custom integrations between any two systems, industry-specific tools — if it runs on software, we build it. Your idea could be the next card.", "tags": "Any stack, any platform, secure by design", "platforms": "Web · Mobile · Cloud · AI", "c1": "#0e0e12", "c2": "#7c8cff" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12", "p13"],
+      "settings": {
+        "kicker": "Case studies",
+        "heading": "Every kind of software. Every kind of business.",
+        "text": "ERP, CRM, apps, e-commerce, SaaS, fintech, healthcare, logistics, AI, data and cloud — one team, end to end.",
+        "hint": "Continue scrolling to browse our work",
+        "bg": "#050508",
+        "fg": "#ffffff"
+      }
+    },
+    "marquee": {
+      "type": "story-marquee",
+      "settings": {
+        "big": "ERP|CRM|Mobile apps|E-commerce|SaaS platforms|AI agents|Cloud|Automation|Integrations|Data & BI",
+        "row1": "Microservices|Event-driven architecture|Domain-driven design|CQRS|REST & GraphQL APIs|OAuth 2.0 / SSO|Multi-tenant SaaS|Role-based access control",
+        "row2": "CI/CD pipelines|Docker & Kubernetes|Infrastructure as code|Observability|Zero-downtime deploys|Automated testing|LLM & RAG pipelines|On-device ML|Offline-first sync",
+        "speed": 60,
+        "bg": "#0b0a08",
+        "fg": "#efe6d2",
+        "accent": "#d9a441",
+        "border": "#3d3324"
+      }
+    },
+    "partners": {
+      "type": "story-partners",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "image": "shopify://shop_images/KALCODE-Google-Partner-logo.webp", "name": "Google Partner" } },
+        "l2": { "type": "logo", "settings": { "image": "shopify://shop_images/GOOGLE-CLOUD-PARTNER-KALCODE.png", "name": "Google Cloud Partner" } },
+        "l3": { "type": "logo", "settings": { "image": "shopify://shop_images/KALCODE_OFFICIAL_PARTNER_WITH_MICROSOFT.png", "name": "Microsoft Partner" } },
+        "l4": { "type": "logo", "settings": { "image": "shopify://shop_images/KALCODE_2._OFFICIAL_PARTNER_WITH_MICROSOFT_ADOBE.webp", "name": "Adobe Partner" } },
+        "l5": { "type": "logo", "settings": { "image": "shopify://shop_images/KALCODE-shopify-partner.png", "name": "Shopify Partner" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4", "l5"],
+      "settings": {
+        "kicker": "Partners & platforms",
+        "heading": "Certified with the platforms your business already runs on.",
+        "text": "Official partner status with Google, Google Cloud, Microsoft, Adobe and Shopify — plus deep delivery experience across the wider enterprise stack.",
+        "tech_label": "Technologies we build with",
+        "tech": "Amazon Web Services|Microsoft Azure|Google Cloud|Odoo|SAP integrations|Salesforce|HubSpot|Shopify Plus|Stripe|Twilio|Meta Business|Apple App Store|Google Play|Flutter|React|Next.js|Node.js|.NET|Python|PostgreSQL|MongoDB|Docker|Kubernetes|Terraform|OpenAI|Anthropic Claude|Gemini|Power BI|Looker|Zapier|Make",
+        "speed": 45,
+        "bg": "#0b0b10",
+        "fg": "#ffffff"
+      }
+    },
+    "kpi": {
+      "type": "story-kpi",
+      "blocks": {
+        "m1": { "type": "metric", "settings": { "prefix": "", "value": "59", "suffix": "%", "label": "Faster time to market" } },
+        "m2": { "type": "metric", "settings": { "prefix": "", "value": "48", "suffix": "%", "label": "Lower operating cost" } },
+        "m3": { "type": "metric", "settings": { "prefix": "", "value": "99.98", "suffix": "%", "label": "Uptime across deployments" } },
+        "m4": { "type": "metric", "settings": { "prefix": "", "value": "3", "suffix": "mo", "label": "Typical payback period" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4"],
+      "settings": {
+        "kicker": "Performance & ROI",
+        "heading": "Results you can measure.",
+        "text": "Every engagement includes a reporting dashboard. The figures below reflect typical outcomes across recent projects.",
+        "roi_label": "Average return on investment",
+        "roi_value": "4.2",
+        "roi_suffix": "×",
+        "roi_bar": 85,
+        "roi_note": "Measured 12 months after launch, against total project cost.",
+        "bg": "#f4f4f1",
+        "fg": "#0a0a0a"
+      }
+    },
+    "faq": {
+      "type": "story-faq",
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "q": "What does KALCODE do?", "a": "<p>KALCODE is a custom software development and IT services company. We design, build and run ERP and CRM systems, mobile apps for Android and iOS, e-commerce and Shopify stores, SaaS platforms, AI agents and automation, cloud infrastructure and data dashboards — for enterprises, SMEs and startups. We are certified Google, Google Cloud, Microsoft, Adobe and Shopify partners.</p>" } },
+        "q2": { "type": "qa", "settings": { "q": "Where is KALCODE based and who do you work with?", "a": "<p>We are based in Dubai, United Arab Emirates, and work with clients across the UAE, the GCC, the United Kingdom and worldwide. Most projects run remotely with on-site workshops where needed.</p>" } },
+        "q3": { "type": "qa", "settings": { "q": "How much does custom software or an ERP cost?", "a": "<p>It depends on scope. As a guide: a CRM or focused business app typically starts from a few thousand dollars over 6–10 weeks; an ERP implementation for a service or trading company usually runs 3–6 months; a mobile app MVP 8–14 weeks. Every project starts with a short discovery so you get a fixed, phased quote before any build begins.</p>" } },
+        "q4": { "type": "qa", "settings": { "q": "Which technologies and platforms do you use?", "a": "<p>We choose the stack to fit the problem: Odoo for ERP/CRM, Flutter and React Native for mobile, React/Next.js and .NET or Node.js for web and SaaS, Python for data and AI, PostgreSQL, Microsoft Azure, AWS and Google Cloud for infrastructure, Shopify Plus for e-commerce, and Anthropic Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring.</p>" } },
+        "q5": { "type": "qa", "settings": { "q": "Can you build AI agents or automation for my business?", "a": "<p>Yes. We build AI agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data (RAG), and automate back-office workflows — always with human approval steps and audit trails. We also add AI assistants to websites and apps.</p>" } },
+        "q6": { "type": "qa", "settings": { "q": "Do you integrate with the systems we already use?", "a": "<p>Yes. We connect ERPs, CRMs, e-commerce, accounting, payment gateways, WhatsApp and Microsoft 365 or Google Workspace through APIs, webhooks and EDI — including SAP, Salesforce, HubSpot, Shopify, Stripe and Odoo.</p>" } },
+        "q7": { "type": "qa", "settings": { "q": "What is your development process?", "a": "<p>Strategy (discovery, scope, architecture) → Pre-production (design system, clickable prototype, sprint plan) → Post-production (agile engineering, QA, security, CI/CD deployment) → Public (go-live, adoption, growth). You see working software every two weeks and every project ships with KPI and ROI dashboards.</p>" } },
+        "q8": { "type": "qa", "settings": { "q": "Do you provide support after launch?", "a": "<p>Yes. We offer managed support, monitoring, security updates, hosting management and feature roadmaps on monthly plans, so the product keeps improving after go-live.</p>" } },
+        "q9": { "type": "qa", "settings": { "q": "Can you build apps for both Android and iOS?", "a": "<p>Yes. We build cross-platform apps with Flutter or React Native and publish to both Google Play and the Apple App Store — our Oukul AI food-surplus app is live on both.</p>" } },
+        "q10": { "type": "qa", "settings": { "q": "How do I get a quote from KALCODE?", "a": "<p>Use the chat on this page, message us on WhatsApp, or describe your project to the AI consultant and it will book the details with our team. We reply within one working day with a first take on approach, timeline and budget.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10"],
+      "settings": {
+        "kicker": "Frequently asked questions",
+        "heading": "Answers to common questions.",
+        "text": "Information on cost, timelines, technology, and what happens after launch.",
+        "org_name": "KALCODE",
+        "org_alt": "KALCODE for Computer Systems & Communication Equipment Software Design",
+        "org_desc": "KALCODE is a custom software development and IT services company building ERP, CRM, mobile apps, e-commerce, AI agents, cloud infrastructure and automation for enterprises and small businesses. Certified Google, Google Cloud, Microsoft, Adobe and Shopify partner.",
+        "phone": "+44 7471 921462",
+        "email": "",
+        "city": "Dubai",
+        "country": "AE",
+        "area": "United Arab Emirates|GCC|United Kingdom|Worldwide",
+        "same_as": "https://www.linkedin.com/company/kalcode-ltd|https://www.facebook.com/people/Kalcode/61583678490540/",
+        "services": "Custom software development|ERP development and implementation|CRM development|Mobile app development (Android & iOS)|E-commerce and Shopify development|AI agents and automation|Cloud infrastructure and DevOps|Systems integration and APIs|Data analytics and BI dashboards|IT support and managed services|Digital transformation consulting|Tech talent recruitment",
+        "knows": "Odoo|ERP|CRM|Flutter|React|Node.js|.NET|Python|PostgreSQL|Microsoft Azure|Google Cloud|AWS|Kubernetes|Shopify|Salesforce|Machine learning|LLM applications|RAG|Process automation|Cybersecurity",
+        "bg": "#f4f4f1",
+        "fg": "#0a0a0a"
+      }
+    },
+    "cta": {
+      "type": "story-cta",
+      "settings": {
+        "kicker": "Get started",
+        "heading": "Let's build what's next.",
+        "text": "Share your requirements and our team will respond within one business day with an initial assessment of approach, timeline, and budget.",
+        "btn_1_label": "Schedule a consultation",
+        "btn_1_link": "https://wa.me/447471921462",
+        "btn_2_label": "View our products",
+        "btn_2_link": "shopify://collections/all",
+        "bg": "#ffffff",
+        "fg": "#0a0a0a"
+      }
+    },
+    "spiral": {
+      "type": "golden-spiral",
+      "settings": {
+        "heading": "Explore our product catalogue",
+        "product_1": "",
+        "product_2": "",
+        "product_3": "",
+        "product_4": "",
+        "product_5": "",
+        "fallback_collection": "",
+        "show_price": true,
+        "gap": 4,
+        "radius": 0,
+        "section_width": "page-width",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "assistant": {
+      "type": "kalcode-ai-assistant",
+      "settings": {
+        "endpoint": "",
+        "assistant_name": "KALCODE",
+        "heading": "Have a question?",
+        "subheading": "Ask about any of our products or services.",
+        "placeholder": "e.g. Can you build a CRM for my team?",
+        "button_label": "Ask",
+        "suggestions": "What can you build for us?|How long does an ERP take?|Get a quote",
+        "section_width": "page-width",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "fcta": {
+      "type": "story-floating-cta",
+      "settings": {
+        "endpoint": "",
+        "assistant_name": "KALCODE",
+        "label": "Talk to our team",
+        "label_mobile": "Get started →",
+        "show_after": 60,
+        "panel_title": "Start a conversation",
+        "panel_sub": "Describe your project and our team will follow up.",
+        "welcome": "Hello, I'm the KALCODE assistant. Describe what you're looking to build, and I'll outline how our team would approach it. If you'd like a quote, I can collect a few details to pass along.",
+        "suggestions": "I need an ERP|Build a mobile app|Automate my back office|Get a quote",
+        "placeholder": "Describe your idea…",
+        "whatsapp": "https://wa.me/447471921462"
+      }
+    }
+  },
+  "order": ["void", "strategy", "preprod", "postprod", "public", "projects", "marquee", "partners", "kpi", "faq", "cta", "spiral", "assistant", "fcta"]
+}

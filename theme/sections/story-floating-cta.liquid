@@ -1,0 +1,58 @@
+{{ 'story.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'story.js' | asset_url }}" defer></script>
+<script src="{{ 'kalcode-assistant.js' | asset_url }}" defer></script>
+{% liquid
+  assign endpoint = section.settings.endpoint | strip
+  assign chips = section.settings.suggestions | split: '|'
+%}
+<div class="fcta is-visible" data-fcta {{ section.shopify_attributes }}>
+  <button class="fcta__btn" type="button" data-fcta-open aria-haspopup="dialog" aria-controls="fcta-panel">
+    <span class="fcta__label fcta__label--d">{{ section.settings.label }}</span>
+    <span class="fcta__label fcta__label--m">{{ section.settings.label_mobile | default: section.settings.label }}</span>
+  </button>
+
+  <div class="fcta__backdrop" data-fcta-close></div>
+  <aside class="fcta__panel" id="fcta-panel" role="dialog" aria-modal="true" aria-label="{{ section.settings.panel_title | escape }}">
+    <div class="fcta__head">
+      <div>
+        <strong>{{ section.settings.panel_title }}</strong>
+        <div class="fcta__sub">{{ section.settings.panel_sub }}</div>
+      </div>
+      <button class="fcta__close" type="button" data-fcta-close aria-label="Close">×</button>
+    </div>
+    <kalcode-assistant class="kai kai--panel" data-endpoint="{{ endpoint | escape }}" data-name="{{ section.settings.assistant_name | escape }}" data-welcome="{{ section.settings.welcome | escape }}">
+      <div class="kai__thread" ref="thread" aria-live="polite" hidden></div>
+      {% if section.settings.suggestions != blank %}
+        <div class="kai__chips">{% for chip in chips %}{% assign c = chip | strip %}{% if c != blank %}<button type="button" class="kai__chip" data-q="{{ c | escape }}">{{ c }}</button>{% endif %}{% endfor %}</div>
+      {% endif %}
+      <form class="kai__form" ref="form" autocomplete="off">
+        <input class="kai__input" ref="input" type="text" name="q" placeholder="{{ section.settings.placeholder | escape }}" aria-label="Your message" maxlength="500" required>
+        <button class="kai__send" type="submit" aria-label="Send">→</button>
+      </form>
+      {% if section.settings.whatsapp != blank %}
+        <a class="fcta__wa" href="{{ section.settings.whatsapp }}" target="_blank" rel="noopener">Prefer WhatsApp? Message us directly →</a>
+      {% endif %}
+    </kalcode-assistant>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Story: Floating CTA + AI",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Desktop: the button is mounted inside the header bar (right-hand cluster). Mobile: a fixed button in the bottom-right corner. Always visible, opens the AI consultant panel." },
+    { "type": "url", "id": "endpoint", "label": "Assistant endpoint URL" },
+    { "type": "text", "id": "assistant_name", "label": "Assistant name", "default": "KALCODE" },
+    { "type": "text", "id": "label", "label": "Button label (desktop)", "default": "Talk to our team" },
+    { "type": "text", "id": "label_mobile", "label": "Button label (mobile, keep it short)", "default": "Get started" },
+    { "type": "text", "id": "panel_title", "label": "Panel title", "default": "Let's bring your idea to life" },
+    { "type": "text", "id": "panel_sub", "label": "Panel subtitle", "default": "Ask anything — we'll scope it with you." },
+    { "type": "textarea", "id": "welcome", "label": "Welcome message", "default": "Hi — I'm the KALCODE consultant. Tell me what you're trying to build or fix, and I'll explain how we'd approach it. If you'd like a quote, I'll take a few details for the team." },
+    { "type": "text", "id": "suggestions", "label": "Suggested prompts", "info": "Separate with |", "default": "I need an ERP|Build a mobile app|Automate my back office|Get a quote" },
+    { "type": "text", "id": "placeholder", "label": "Input placeholder", "default": "Describe your idea…" },
+    { "type": "url", "id": "whatsapp", "label": "WhatsApp link (optional)" }
+  ],
+  "presets": [ { "name": "Story: Floating CTA + AI", "category": "Story" } ]
+}
+{% endschema %}

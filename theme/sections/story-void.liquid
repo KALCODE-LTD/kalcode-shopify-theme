@@ -1,0 +1,177 @@
+{{ 'story.css' | asset_url | stylesheet_tag }}
+{{ 'story-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'story.js' | asset_url }}" defer></script>
+{% if section.settings.progress_bar %}<div class="story-progress" aria-hidden="true"></div>{% endif %}
+
+<section class="story void" data-scene style="--st-bg: {{ section.settings.bg }}; --st-fg: {{ section.settings.fg }};" {{ section.shopify_attributes }}>
+  <div class="void__stage">
+    <div class="void__ring"></div>
+    <div class="void__ring void__ring--2"></div>
+    <div class="void__dot"></div>
+
+    {% case section.settings.hero_visual %}
+      {% when 'video' %}
+        {% if section.settings.video %}<div class="void__media">{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, preload: 'metadata' }}</div>{% endif %}
+      {% when 'image' %}
+        {% if section.settings.image %}{{ section.settings.image | image_url: width: 2000 | image_tag: class: 'void__media', loading: 'eager' }}{% endif %}
+      {% when 'none' %}
+      {% else %}
+        <div class="build" aria-hidden="true">
+          <div class="build__stack">
+            {%- comment -%} Layer 0: data {%- endcomment -%}
+            <div class="build__layer" style="--i:0">
+              <svg viewBox="0 0 600 380">
+                <rect class="build__ghost" x="0" y="0" width="600" height="380"/>
+                <g class="wf">
+                  <path d="M40 60h150v260H40zM40 100h150M40 140h150M40 180h150M40 220h150M40 260h150"/>
+                  <path d="M225 60h150v260H225zM225 100h150M225 140h150M225 180h150M225 220h150M225 260h150"/>
+                  <path d="M410 60h150v260H410zM410 100h150M410 140h150M410 180h150M410 220h150M410 260h150"/>
+                  <path d="M190 120h35M375 200h35M190 240h35"/>
+                </g>
+                <g class="fl">
+                  <rect x="40" y="60" width="150" height="40" fill="#1a1a2a"/><rect x="225" y="60" width="150" height="40" fill="#1a1a2a"/><rect x="410" y="60" width="150" height="40" fill="#1a1a2a"/>
+                  <rect x="52" y="112" width="70" height="8" fill="#7c8cff" opacity=".7"/><rect x="52" y="152" width="100" height="8" fill="#7c8cff" opacity=".5"/><rect x="52" y="192" width="60" height="8" fill="#7c8cff" opacity=".6"/>
+                  <rect x="237" y="112" width="90" height="8" fill="#7cffd4" opacity=".6"/><rect x="237" y="152" width="60" height="8" fill="#7cffd4" opacity=".5"/><rect x="237" y="192" width="110" height="8" fill="#7cffd4" opacity=".4"/>
+                  <rect x="422" y="112" width="80" height="8" fill="#ff9cc0" opacity=".6"/><rect x="422" y="152" width="120" height="8" fill="#ff9cc0" opacity=".4"/><rect x="422" y="192" width="70" height="8" fill="#ff9cc0" opacity=".5"/>
+                </g>
+              </svg>
+              <span class="build__label">{{ section.settings.label_1 }}</span>
+            </div>
+            {%- comment -%} Layer 1: services / APIs {%- endcomment -%}
+            <div class="build__layer" style="--i:1">
+              <svg viewBox="0 0 600 380">
+                <rect class="build__ghost" x="0" y="0" width="600" height="380"/>
+                <g class="wf">
+                  <path d="M40 160h120v60H40zM240 60h120v60H240zM240 260h120v60H240zM440 160h120v60H440z"/>
+                  <path d="M160 190h40v-100h40M160 190h40v100h40M360 90h40v100h40M360 290h40v-100h40"/>
+                  <path d="M300 120v140"/>
+                  <circle cx="300" cy="190" r="14"/>
+                </g>
+                <g class="fl">
+                  <rect x="40" y="160" width="120" height="60" fill="#12121c"/><rect x="240" y="60" width="120" height="60" fill="#12121c"/><rect x="240" y="260" width="120" height="60" fill="#12121c"/><rect x="440" y="160" width="120" height="60" fill="#12121c"/>
+                  <rect x="52" y="180" width="60" height="6" fill="#fff" opacity=".8"/><rect x="52" y="194" width="90" height="6" fill="#7c8cff" opacity=".6"/>
+                  <rect x="252" y="80" width="70" height="6" fill="#fff" opacity=".8"/><rect x="252" y="94" width="50" height="6" fill="#7cffd4" opacity=".6"/>
+                  <rect x="252" y="280" width="80" height="6" fill="#fff" opacity=".8"/><rect x="252" y="294" width="60" height="6" fill="#ff9cc0" opacity=".6"/>
+                  <rect x="452" y="180" width="60" height="6" fill="#fff" opacity=".8"/><rect x="452" y="194" width="90" height="6" fill="#7c8cff" opacity=".6"/>
+                  <circle cx="300" cy="190" r="14" fill="#7cffd4"/>
+                </g>
+              </svg>
+              <span class="build__label">{{ section.settings.label_2 }}</span>
+            </div>
+            {%- comment -%} Layer 2: interface {%- endcomment -%}
+            <div class="build__layer" style="--i:2">
+              <svg viewBox="0 0 600 380">
+                <rect class="build__ghost" x="0" y="0" width="600" height="380"/>
+                <g class="wf">
+                  <path d="M0 0h600v380H0zM90 0v380M90 48h510"/>
+                  <path d="M16 70h58M16 96h58M16 122h58M16 148h58M16 174h58"/>
+                  <path d="M110 70h140v70H110zM270 70h140v70H270zM430 70h140v70H430z"/>
+                  <path d="M110 160h240v190H110zM370 160h200v190H370z"/>
+                  <path d="M130 330V250M170 330V210M210 330V270M250 330V190M290 330V230M330 330V180"/>
+                  <path d="M385 320l30-40 30 20 30-60 30 30 30-70 30 40"/>
+                </g>
+                <g class="fl">
+                  <rect x="0" y="0" width="600" height="380" fill="#0b0b12"/>
+                  <rect x="0" y="0" width="90" height="380" fill="#111119"/>
+                  <rect x="90" y="0" width="510" height="48" fill="#0f0f17"/>
+                  <rect x="16" y="70" width="58" height="8" fill="#fff" opacity=".9"/><rect x="16" y="96" width="58" height="8" fill="#fff" opacity=".35"/><rect x="16" y="122" width="58" height="8" fill="#fff" opacity=".35"/><rect x="16" y="148" width="58" height="8" fill="#fff" opacity=".35"/><rect x="16" y="174" width="58" height="8" fill="#fff" opacity=".35"/>
+                  <rect x="110" y="70" width="140" height="70" fill="#151520"/><rect x="270" y="70" width="140" height="70" fill="#151520"/><rect x="430" y="70" width="140" height="70" fill="#151520"/>
+                  <rect x="122" y="82" width="50" height="6" fill="#fff" opacity=".5"/><rect x="122" y="100" width="80" height="18" fill="#7cffd4"/>
+                  <rect x="282" y="82" width="50" height="6" fill="#fff" opacity=".5"/><rect x="282" y="100" width="60" height="18" fill="#7c8cff"/>
+                  <rect x="442" y="82" width="50" height="6" fill="#fff" opacity=".5"/><rect x="442" y="100" width="95" height="18" fill="#ff9cc0"/>
+                  <rect x="110" y="160" width="240" height="190" fill="#12121b"/><rect x="370" y="160" width="200" height="190" fill="#12121b"/>
+                  <g class="fl-late">
+                    <rect x="120" y="250" width="20" height="80" fill="#7c8cff"/><rect x="160" y="210" width="20" height="120" fill="#7c8cff"/><rect x="200" y="270" width="20" height="60" fill="#7c8cff"/><rect x="240" y="190" width="20" height="140" fill="#7cffd4"/><rect x="280" y="230" width="20" height="100" fill="#7c8cff"/><rect x="320" y="180" width="20" height="150" fill="#7cffd4"/>
+                    <path d="M385 320l30-40 30 20 30-60 30 30 30-70 30 40" fill="none" stroke="#ff9cc0" stroke-width="3"/>
+                    <path d="M385 320l30-40 30 20 30-60 30 30 30-70 30 40V340H385z" fill="#ff9cc0" opacity=".15"/>
+                  </g>
+                </g>
+              </svg>
+              <span class="build__label">{{ section.settings.label_3 }}</span>
+            </div>
+          </div>
+        </div>
+
+        {%- comment -%} Big dynamic title: swaps to each layer's name as the wireframe draws it in {%- endcomment -%}
+        <div class="build__title" aria-hidden="true">
+          <h2 class="build__title-item story__h" style="--i:0">{{ section.settings.label_1 }}</h2>
+          <h2 class="build__title-item story__h" style="--i:1">{{ section.settings.label_2 }}</h2>
+          <h2 class="build__title-item story__h" style="--i:2">{{ section.settings.label_3 }}</h2>
+        </div>
+
+        <div class="build__captions" aria-hidden="true">
+          <div class="build__cap" style="--i:0;--dot:#7c8cff">
+            <span class="build__cap-plain">{{ section.settings.cap_plain_1 }}</span>
+            <span class="build__cap-tech">{{ section.settings.cap_tech_1 }}</span>
+          </div>
+          <div class="build__cap" style="--i:1;--dot:#7cffd4">
+            <span class="build__cap-plain">{{ section.settings.cap_plain_2 }}</span>
+            <span class="build__cap-tech">{{ section.settings.cap_tech_2 }}</span>
+          </div>
+          <div class="build__cap" style="--i:2;--dot:#ff9cc0">
+            <span class="build__cap-plain">{{ section.settings.cap_plain_3 }}</span>
+            <span class="build__cap-tech">{{ section.settings.cap_tech_3 }}</span>
+          </div>
+          <div class="build__cap-progress"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+        </div>
+    {% endcase %}
+
+    <div class="void__t void__t--1">
+      <p class="story__kicker">{{ section.settings.kicker_1 }}</p>
+      <h1 class="story__h">{{ section.settings.heading_1 }}</h1>
+      <p class="story__p" style="margin-inline:auto">{{ section.settings.text_1 }}</p>
+    </div>
+
+    <div class="void__t void__t--3">
+      <p class="story__kicker">{{ section.settings.heading_2 }}</p>
+      <h2 class="story__h">{{ section.settings.heading_3 }}</h2>
+      <p class="story__p" style="margin-inline:auto">{{ section.settings.text_3 }}</p>
+    </div>
+
+    <div class="void__scroll">{{ section.settings.scroll_hint }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story: Void → Spark",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Pinned opening scene: headline + shapes → everything clears → 3D wireframe builds into a product, with the big title itself swapping to each layer's name → final message appears above it." },
+    { "type": "checkbox", "id": "progress_bar", "label": "Show scroll progress bar", "default": true },
+    { "type": "select", "id": "hero_visual", "label": "Hero visual", "options": [
+      { "value": "build", "label": "3D wireframe → product (built-in)" },
+      { "value": "video", "label": "Video" },
+      { "value": "image", "label": "Image / GIF" },
+      { "value": "none", "label": "None" }
+    ], "default": "build" },
+    { "type": "video", "id": "video", "label": "Video (if selected)" },
+    { "type": "image_picker", "id": "image", "label": "Image or GIF (if selected)" },
+    { "type": "header", "content": "Scene 1 — the void" },
+    { "type": "text", "id": "kicker_1", "label": "Kicker", "default": "Chapter 0" },
+    { "type": "text", "id": "heading_1", "label": "Heading", "default": "An idea has no life." },
+    { "type": "text", "id": "text_1", "label": "Text", "default": "It sits in a notebook. A whiteboard. A late-night message to yourself." },
+    { "type": "header", "content": "Scene 2 — final message (above the product)" },
+    { "type": "text", "id": "heading_2", "label": "Kicker line", "default": "KALCODE gives it one." },
+    { "type": "text", "id": "heading_3", "label": "Heading", "default": "From wireframe to working product." },
+    { "type": "text", "id": "text_3", "label": "Text", "default": "For enterprises, small businesses — anyone with a problem worth solving." },
+    { "type": "text", "id": "label_1", "label": "Layer 1 label (also the dynamic hero title)", "default": "Data" },
+    { "type": "text", "id": "label_2", "label": "Layer 2 label (also the dynamic hero title)", "default": "Services & APIs" },
+    { "type": "text", "id": "label_3", "label": "Layer 3 label (also the dynamic hero title)", "default": "Interface" },
+    { "type": "header", "content": "Layer 1 — Data: plain + technical explanation" },
+    { "type": "text", "id": "cap_plain_1", "label": "Plain-language line", "default": "Every business runs on data." },
+    { "type": "text", "id": "cap_tech_1", "label": "Technical detail (desktop only)", "default": "Structured tables and relationships — the foundation everything else reads and writes to." },
+    { "type": "header", "content": "Layer 2 — Services & APIs" },
+    { "type": "text", "id": "cap_plain_2", "label": "Plain-language line", "default": "Logic that connects the pieces." },
+    { "type": "text", "id": "cap_tech_2", "label": "Technical detail (desktop only)", "default": "APIs and business rules that move data safely between systems." },
+    { "type": "header", "content": "Layer 3 — Interface" },
+    { "type": "text", "id": "cap_plain_3", "label": "Plain-language line", "default": "What people actually touch." },
+    { "type": "text", "id": "cap_tech_3", "label": "Technical detail (desktop only)", "default": "Dashboards and controls your team and customers use every day." },
+    { "type": "text", "id": "scroll_hint", "label": "Scroll hint", "default": "Scroll" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#000000" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#ffffff" }
+  ],
+  "presets": [ { "name": "Story: Void → Spark", "category": "Story" } ]
+}
+{% endschema %}
