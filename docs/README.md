@@ -1,5 +1,5 @@
 # kalcode.com — static site (GitHub Pages, served from this `docs/` folder)
-Pure HTML/CSS/JS, no build step; deploys on push to `main`. Design follows the Osmo-style brief: light canvas, floating dark pill nav, violet/lime panels, centred big type, typing `<KALCODE/>` logo.
+Pure HTML/CSS/JS, no build step; deploys on push to `main`. Design: warm paper, ink, one cobalt accent; huge light type with long breaths of space; floating bar; rotating-industry device; draggable reel of product screens; dark rounded panels; stacking process cards.
 - `index.html` — the whole site
 - `assets/kalcode.css` / `assets/kalcode.js` — design system + motion (typing logo, word masks, rolling buttons, drag strip, menu overlay, chat)
 - `assets/kalcode-assistant.js` — chat panel; set `data-endpoint` on `<kalcode-assistant>` to the deployed Cloudflare worker URL to enable the AI
