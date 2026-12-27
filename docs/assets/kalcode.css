@@ -1,4 +1,11 @@
 /* kalcode.com — paper & ink, big type, hairline grid. */
+/* self-hosted fonts (OFL, via fontsource) */
+@font-face{font-family:"Instrument Sans";font-weight:400;font-display:swap;src:url(../_fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:500;font-display:swap;src:url(../_fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../_fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:800;font-display:swap;src:url(../_fonts/open-sans-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(../_fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../_fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
 :root{
   --paper:#ebebe6; --paper-2:#e2e2dc; --ink:#0a0a0a; --ink-2:#2a2a28; --mute:#8b8b85;
   --line:rgba(10,10,10,.14); --line-strong:rgba(10,10,10,.5);
