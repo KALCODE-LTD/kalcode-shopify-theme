@@ -39,7 +39,7 @@
 /* Phase 2b: per-layer narrated captions (plain-language + technical line) sit lower, near
    the bottom of the scene, and crossfade on the same exclusive-third timing as the title
    above so the two never say conflicting things at once. */
-.build__captions{position:absolute;left:0;right:0;bottom:clamp(2.5rem,8vh,4.5rem);display:flex;justify-content:center;pointer-events:none;text-align:center}
+.build__captions{position:absolute;left:0;right:0;bottom:clamp(3.5rem,10vh,5.5rem);display:flex;justify-content:center;pointer-events:none;text-align:center}
 .build__cap{position:absolute;left:50%;top:0;transform:translateX(-50%);max-width:36rem;padding:0 1.5rem;
   --seg-start: calc(var(--i) * 0.3334);
   --seg-end: calc((var(--i) + 1) * 0.3334);

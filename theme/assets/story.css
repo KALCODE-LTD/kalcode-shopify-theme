@@ -311,7 +311,9 @@ html,body{overflow-x:hidden}
 .story-progress { z-index: 950; }
 .void__t--3, .build__title { top: calc(var(--header-height, 60px) + 1rem) !important; }
 .hs__pin { padding-top: var(--header-height, 60px); }
-.fcta__btn--inline { position: static !important; visibility: visible !important; top: auto !important; right: auto !important; z-index: auto; margin: 0; }
+.fcta__btn--inline { position: relative !important; visibility: visible !important; top: auto !important; right: auto !important; bottom: auto !important; z-index: auto; margin: 0; }
+/* v17: the inline button MUST stay a positioned element — with position:static its ::before/::after
+   gradient + black fill escape to the nearest positioned ancestor and paint over the whole header. */
 body.fcta-open .fcta__btn { opacity: 0; pointer-events: none; }
 @media (max-width: 749px) {
   .void__t--3, .build__title { top: calc(var(--header-height, 56px) + .75rem) !important; }

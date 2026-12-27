@@ -1,0 +1,30 @@
+/* KALCODE story — extras: vintage marquee palette, partners, FAQ accordion.
+   (Reconstruction of the original story-extra.css, which lives only on the frozen Shopify theme.) */
+
+/* ===== marquee: vintage dark mode (charcoal-brown bg, cream type, amber headline, brass borders) ===== */
+.mq{mask:none!important;-webkit-mask:none!important;background:var(--mq-bg,#0b0a08);color:var(--mq-fg,#efe6d2)}
+.mq__inner{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq__row span{border-color:var(--mq-border,#3d3324);color:var(--mq-fg,#efe6d2);font-family:var(--font-mono)}
+.mq__row--big span{color:var(--mq-accent,#d9a441);border:0}
+.mq__row--big span:after{color:var(--mq-fg,#efe6d2)}
+
+/* ===== partners ===== */
+.partners__logo--text{flex-direction:column;gap:.15rem;color:#fff;text-align:center}
+.partners__name{font-family:var(--font-heading--family);font-size:clamp(1.1rem,1.6vw,1.4rem);font-weight:500;letter-spacing:-.01em}
+.partners__logo--text span:last-child{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;opacity:.5}
+.partners__tech{padding:0 0 clamp(2.5rem,6vh,4rem)}
+.partners__tech-label{text-align:center;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;opacity:.5;margin:0 0 1.25rem}
+.partners__tech .mq__row span{border-color:rgba(255,255,255,.18);color:#fff;font-size:clamp(.95rem,1.2vw,1.1rem);padding:.6rem 1.2rem}
+
+/* ===== FAQ accordion (light section) ===== */
+.faq__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.faq__sticky{position:sticky;top:calc(var(--header-height,64px) + 2rem)}
+.faq__list{display:grid;gap:0;border-top:1px solid rgba(0,0,0,.15)}
+.faq__item{border-bottom:1px solid rgba(0,0,0,.15)}
+.faq__item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem 0;font-family:var(--font-heading--family);font-size:clamp(1.1rem,1.6vw,1.45rem);font-weight:500;line-height:1.25}
+.faq__item summary::-webkit-details-marker{display:none}
+.faq__item summary:after{content:"+";flex:0 0 auto;width:2rem;height:2rem;display:grid;place-items:center;border:1px solid rgba(0,0,0,.25);font-family:var(--font-mono);font-size:1.1rem;transition:transform .25s,background .25s,color .25s}
+.faq__item[open] summary:after{transform:rotate(45deg);background:#0a0a0a;color:#fff;border-color:#0a0a0a}
+.faq__a{padding:0 0 1.5rem;max-width:60ch}
+.faq__a p{margin:0;font-size:clamp(1rem,1.25vw,1.15rem);line-height:1.6;opacity:.8}
+@media (max-width:749px){.faq__grid{grid-template-columns:1fr}.faq__sticky{position:static}}
