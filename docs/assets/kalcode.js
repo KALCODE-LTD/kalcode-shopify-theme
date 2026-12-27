@@ -51,34 +51,27 @@
   });
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
   $$('[data-words], [data-in]').forEach(function (el) { io.observe(el); });
 
-  /* ---- scroll-driven: read line, panel grounds, header ---- */
-  var hdr = $('.hdr'), fab = $('.fab'), lastY = 0, from = 0;
-  var panels = $$('.panel');
+  /* ---- scroll: read line + header hide/show ---- */
+  var hdr = $('.hdr'), from = 0;
   function onScroll() {
     var y = window.scrollY || document.documentElement.scrollTop;
     var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     document.documentElement.style.setProperty('--read', (y / max).toFixed(4));
-    hdr.classList.toggle('is-solid', y > 24);
-    if (y < 300) { from = y; hdr.classList.remove('is-hidden'); if (fab) fab.classList.remove('is-away'); }
-    else if (Math.abs(y - from) > 12) { var down = y > from; hdr.classList.toggle('is-hidden', down); if (fab) fab.classList.toggle('is-away', down); from = y; }
-    if (!reduce) panels.forEach(function (p) {
-      var r = p.getBoundingClientRect();
-      var t = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.55)));
-      p.style.setProperty('--open', (0.86 + 0.14 * t).toFixed(4));
-    });
-    // current nav item
-    var cur = null;
-    $$('[data-nav-target]').forEach(function (s) { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s.id; });
-    $$('.nav a').forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + cur ? 'true' : 'false'); });
-    lastY = y;
+    if (document.body.classList.contains('menu-open')) return;
+    if (y < 200) { from = y; hdr.classList.remove('is-hidden'); }
+    else if (Math.abs(y - from) > 14) { hdr.classList.toggle('is-hidden', y > from); from = y; }
   }
   var tick = false;
   addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(function () { onScroll(); tick = false; }); } }, { passive: true });
-  addEventListener('resize', onScroll);
   onScroll();
+
+  /* ---- menu overlay ---- */
+  function setMenu(on) { document.body.classList.toggle('menu-open', on); if (on) hdr.classList.remove('is-hidden'); }
+  $$('[data-menu-toggle]').forEach(function (b) { b.addEventListener('click', function () { setMenu(!document.body.classList.contains('menu-open')); }); });
+  $$('[data-menu-close]').forEach(function (b) { b.addEventListener('click', function () { setMenu(false); }); });
 
   /* ---- marquees ---- */
   $$('[data-marquee]').forEach(function (row) {
@@ -89,9 +82,9 @@
 
   /* ---- work strip: drag to scroll + arrows ---- */
   $$('.strip').forEach(function (strip) {
-    var down = false, sx = 0, sl = 0, moved = 0;
-    strip.addEventListener('pointerdown', function (e) { down = true; moved = 0; sx = e.clientX; sl = strip.scrollLeft; strip.setPointerCapture(e.pointerId); });
-    strip.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = 1; strip.classList.add('is-drag'); } strip.scrollLeft = sl - dx; });
+    var down = false, sx = 0, sl = 0;
+    strip.addEventListener('pointerdown', function (e) { down = true; sx = e.clientX; sl = strip.scrollLeft; strip.setPointerCapture(e.pointerId); });
+    strip.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) strip.classList.add('is-drag'); strip.scrollLeft = sl - dx; });
     function up() { down = false; setTimeout(function () { strip.classList.remove('is-drag'); }, 0); }
     strip.addEventListener('pointerup', up); strip.addEventListener('pointercancel', up); strip.addEventListener('pointerleave', up);
     var wrap = strip.parentElement;
@@ -99,19 +92,28 @@
     $$('[data-strip-next]', wrap).forEach(function (b) { b.addEventListener('click', function () { strip.scrollBy({ left: strip.clientWidth * 0.8, behavior: 'smooth' }); }); });
   });
 
+  /* ---- pills: filter the capability rows ---- */
+  $$('[data-filter]').forEach(function (p) {
+    p.addEventListener('click', function () {
+      $$('[data-filter]').forEach(function (q) { q.classList.toggle('is-on', q === p); });
+      var f = p.dataset.filter;
+      $$('[data-cap]').forEach(function (r) { r.hidden = f !== 'all' && r.dataset.cap !== f; });
+    });
+  });
+
   /* ---- chat panel ---- */
-  function openChat() { document.body.classList.add('chat-open'); var i = $('.kai__input'); setTimeout(function () { i && i.focus(); }, 500); }
+  function openChat() { setMenu(false); document.body.classList.add('chat-open'); var i = $('.kai__input'); setTimeout(function () { i && i.focus(); }, 500); }
   function closeChat() { document.body.classList.remove('chat-open'); }
   $$('[data-chat-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openChat(); }); });
   $$('[data-chat-close]').forEach(function (b) { b.addEventListener('click', closeChat); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChat(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeChat(); setMenu(false); } });
 
-  /* ---- smooth anchor offset for the fixed header ---- */
+  /* ---- anchors: offset for the floating nav, close the menu ---- */
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       var id = a.getAttribute('href').slice(1); var t = id && document.getElementById(id); if (!t) return;
-      e.preventDefault();
-      var top = t.getBoundingClientRect().top + window.scrollY - 72 + 1;
+      e.preventDefault(); setMenu(false);
+      var top = t.getBoundingClientRect().top + window.scrollY - 84;
       window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
       history.replaceState(null, '', '#' + id);
     });

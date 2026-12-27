@@ -7,14 +7,14 @@
   <meta name="description" content="KALCODE designs, builds and runs custom software for enterprises and growing businesses: ERP and CRM systems, mobile apps, e-commerce, SaaS, AI agents, cloud and data. Dubai-based, working across the UAE, GCC, UK and worldwide.">
   <link rel="canonical" href="https://kalcode.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="KALCODE — We turn ideas into working software.">
+  <meta property="og:title" content="KALCODE — Software built to run your business">
   <meta property="og:description" content="ERP, CRM, mobile apps, e-commerce, SaaS, AI agents and cloud — designed, built and run by one team. Certified Google, Google Cloud, Microsoft, Adobe and Shopify partner.">
   <meta property="og:url" content="https://kalcode.com/">
   <meta property="og:image" content="https://kalcode.com/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#ebebe6">
+  <meta name="theme-color" content="#f4f4f4">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="_fonts/instrument-sans-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="_fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="_fonts/open-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/kalcode.css">
   <script src="assets/kalcode.js" defer></script>
@@ -27,177 +27,187 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="readline" aria-hidden="true"></div>
 
+<!-- floating pill nav -->
 <header class="hdr">
-  <div class="wrap">
+  <div class="navbar">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Menu"><i></i><span>Menu</span></button>
     <a class="mlogo" href="#top" data-mlogo data-word="KALCODE" aria-label="KALCODE home">
-      <span class="mlogo__t" data-open></span><span class="mlogo__t" data-mid></span><span class="mlogo__t" data-close></span><span class="mlogo__cur" aria-hidden="true"></span>
+      <span data-open></span><span data-mid></span><span data-close></span><span class="mlogo__cur" aria-hidden="true"></span>
     </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#capabilities">Capabilities</a>
-      <a href="#process">Process</a>
-      <a href="#work">Work</a>
-      <a href="#results">Results</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn--sm" href="#contact" data-chat-open>
+    <a class="btn" href="#contact" data-chat-open>
       <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
       <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
     </a>
   </div>
 </header>
+<div class="menu" data-menu-close>
+  <nav class="menu__card" aria-label="Site" onclick="event.stopPropagation()">
+    <div class="menu__links">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+      <a href="#why">Why KALCODE</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="menu__side">
+      <a href="mailto:reach@kalcode.com">reach@kalcode.com</a>
+      <a href="https://wa.me/971523043799" target="_blank" rel="noopener">WhatsApp +971 52 304 3799</a>
+      <a href="https://www.linkedin.com/company/kalcode-ltd" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://share.oukul.com" target="_blank" rel="noopener">Oukul — our own app</a>
+      <span>Dubai, United Arab Emirates</span>
+    </div>
+  </nav>
+</div>
 
 <main id="main">
 <span id="top"></span>
 
 <!-- ============ Hero ============ -->
-<section class="hero">
-  <div class="wrap hero__grid">
-    <p class="hero__line rise is-in"><i></i>Dubai · taking on new projects for 2027</p>
-    <h1 class="d1 hero__h" data-words="0.15">We turn ideas into working software.</h1>
-    <div class="hero__foot">
-      <p class="lead rise" data-in style="--d:.5s">ERP and CRM systems, mobile apps, e-commerce, SaaS platforms, AI agents and cloud — designed, built and run by one team, for enterprises and growing businesses.</p>
-      <div class="hero__cta rise" data-in style="--d:.65s">
-        <a class="btn" href="#contact" data-chat-open>
-          <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
-          <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
-        </a>
-        <a class="btn btn--ghost" href="#work">
-          <span class="roll"><span>See our work</span><span aria-hidden="true">See our work</span></span>
-          <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6 6 6-6"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6 6 6-6"/></svg></span>
-        </a>
+<section class="hero" data-in>
+  <div class="wrap">
+    <h1 class="d1 hero__h" data-words="0.1">Software built to run your business</h1>
+    <div class="hero__mark rise" style="--d:.5s"><span class="ticks ticks--rise" style="--s:260px" aria-hidden="true"></span><span class="mark">&lt;/&gt;</span></div>
+    <p class="lead hero__lead rise" style="--d:.6s">One team for <span class="kw">ERP</span> &amp; <span class="kw">CRM</span> systems, <span class="kw">mobile apps</span>, <span class="kw">e-commerce</span>, <span class="kw">AI agents</span> and <span class="kw">cloud</span> — designed, built and run for enterprises and growing businesses.</p>
+    <div class="hero__cta rise" style="--d:.7s">
+      <a class="btn btn--ink btn--lg" href="#contact" data-chat-open>
+        <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
+        <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
+      </a>
+      <a class="btn btn--white btn--lg" href="#work">
+        <span class="roll"><span>See our work</span><span aria-hidden="true">See our work</span></span>
+        <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6 6 6-6"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4v12M4 10l6 6 6-6"/></svg></span>
+      </a>
+    </div>
+    <div class="hero__cards" aria-hidden="true">
+      <div class="shot shot--l">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="shot__ui">
+          <div><span>Revenue · month</span><br><span class="kpi">AED 4.2M</span></div>
+          <div class="bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:66%"></i><i style="height:92%"></i></div>
+          <div><span>Open jobs</span><br><span class="kpi">128</span></div>
+          <div><span>Stock accuracy</span><br><span class="kpi">99.4%</span></div>
+        </div>
+      </div>
+      <div class="shot shot--r">
+        <div class="shot__bar"><i></i><i></i><i></i></div>
+        <div class="shot__ui">
+          <div><span>Today's route</span><br><span class="kpi">14 stops</span></div>
+          <div class="bars"><i style="height:40%"></i><i style="height:75%"></i><i style="height:55%"></i><i style="height:90%"></i></div>
+          <div><span>Next pickup</span><br><span class="kpi">11:20</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="marq" aria-hidden="true">
-  <div class="marq__row" style="--dur:70s" data-marquee>ERP|CRM|Mobile apps|E-commerce|SaaS platforms|AI agents|Automation|Cloud &amp; DevOps|Integrations|Data &amp; BI|Managed IT</div>
-</div>
-
-<!-- ============ Capabilities + Industries ============ -->
-<section class="sec" id="capabilities" data-nav-target>
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d2" data-words>What we build, and who we build it for.</h2>
-      <p class="lead mute rise" style="--d:.3s">Pick the capability that fits the problem. Most engagements combine two or three.</p>
+<!-- ============ What we do (dark arch panel) ============ -->
+<section class="panel panel--ink panel--arch on-dark sec center" id="capabilities" style="margin-top:-24px">
+  <div class="wrap" data-in>
+    <p class="tagline tagline--lime rise"><span>Capabilities</span><span>Industries</span></p>
+    <h2 class="d2" data-words style="margin-top:22px;max-width:14ch;margin-inline:auto">Everything your business needs. One team.</h2>
+    <p class="lead mute rise" style="--d:.3s;margin-top:18px">Pick the capability that fits the problem. Most engagements combine two or three.</p>
+    <div class="pills rise" style="--d:.4s;margin-top:28px">
+      <button class="pill is-on" type="button" data-filter="all">All</button>
+      <button class="pill" type="button" data-filter="erp">ERP &amp; CRM</button>
+      <button class="pill" type="button" data-filter="apps">Apps &amp; web</button>
+      <button class="pill" type="button" data-filter="ai">AI &amp; automation</button>
+      <button class="pill" type="button" data-filter="cloud">Cloud &amp; data</button>
     </div>
-    <div class="cols">
-      <div>
-        <p class="cols__h">Capabilities</p>
-        <div class="rows">
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">ERP &amp; CRM systems</div><p class="row__d">Odoo-based, end to end: sales, inventory, finance, HR, field service — replacing spreadsheets and disconnected tools.</p></div><span class="row__k">Odoo · PostgreSQL</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Mobile apps</div><p class="row__d">Cross-platform apps for Android and iOS, published to both stores and kept updated after launch.</p></div><span class="row__k">Flutter · React Native</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Web, e-commerce &amp; SaaS</div><p class="row__d">Custom web platforms, Shopify and Shopify Plus stores, multi-tenant SaaS with billing and SSO.</p></div><span class="row__k">Next.js · .NET · Shopify</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">AI agents &amp; automation</div><p class="row__d">Agents that read documents, create records, chase approvals and answer customers from your own data — with human sign-off.</p></div><span class="row__k">Claude · OpenAI · RAG</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Cloud &amp; DevOps</div><p class="row__d">Migrations to Azure, AWS and Google Cloud with CI/CD, infrastructure as code, monitoring and backups.</p></div><span class="row__k">Kubernetes · Terraform</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Data &amp; BI</div><p class="row__d">One governed warehouse across ERP, CRM, e-commerce and marketing; executive dashboards refreshed hourly.</p></div><span class="row__k">BigQuery · Power BI</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Integrations &amp; APIs</div><p class="row__d">Any two systems, talking: SAP, Salesforce, HubSpot, Stripe, WhatsApp, Microsoft 365, Google Workspace.</p></div><span class="row__k">REST · GraphQL · EDI</span></a>
-          <a class="row" href="#contact" data-chat-open><div><div class="row__t">Managed IT &amp; support</div><p class="row__d">Monitoring, security updates, hosting and feature roadmaps on a monthly plan, so the product keeps improving.</p></div><span class="row__k">Monthly plans</span></a>
-        </div>
-      </div>
-      <div>
-        <p class="cols__h">Industries</p>
-        <div class="chips">
-          <span class="chip">Legal</span><span class="chip">Fintech &amp; payments</span><span class="chip">Trading &amp; distribution</span><span class="chip">Service companies</span><span class="chip">Healthcare &amp; clinics</span><span class="chip">Logistics &amp; fleet</span><span class="chip">Retail &amp; e-commerce</span><span class="chip">Real estate &amp; facilities</span><span class="chip">Hospitality &amp; food</span><span class="chip">Education</span><span class="chip">Manufacturing</span><span class="chip">Public sector</span>
-        </div>
-        <p class="body mute" style="margin-top:28px">Most of our work is for companies in the UAE and GCC, with a growing share in the UK. Projects run remotely, with on-site workshops where they help.</p>
-        <p style="margin-top:22px"><a class="link" href="https://share.oukul.com" target="_blank" rel="noopener">Our own product, Oukul — live on iOS and Android</a></p>
-      </div>
+    <div class="rows">
+      <a class="row" href="#contact" data-chat-open data-cap="erp"><div><div class="row__t">ERP systems</div><p class="row__d">Odoo-based, end to end: sales, inventory, finance, HR, field service — replacing spreadsheets and disconnected tools.</p></div><span class="row__k">Odoo · PostgreSQL</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="erp"><div><div class="row__t">CRM &amp; sales automation</div><p class="row__d">Lead capture from web, WhatsApp and email, scoring, follow-ups and support desks with SLAs.</p></div><span class="row__k">Odoo CRM · HubSpot · WhatsApp API</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="apps"><div><div class="row__t">Mobile apps</div><p class="row__d">Cross-platform apps for Android and iOS, published to both stores and kept updated after launch.</p></div><span class="row__k">Flutter · React Native</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="apps"><div><div class="row__t">Web, e-commerce &amp; SaaS</div><p class="row__d">Custom web platforms, Shopify and Shopify Plus stores, multi-tenant SaaS with billing and SSO.</p></div><span class="row__k">Next.js · .NET · Shopify Plus</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="ai"><div><div class="row__t">AI agents &amp; automation</div><p class="row__d">Agents that read documents, create records, chase approvals and answer customers from your own data — with human sign-off.</p></div><span class="row__k">Claude · OpenAI · RAG</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="cloud"><div><div class="row__t">Cloud &amp; DevOps</div><p class="row__d">Migrations to Azure, AWS and Google Cloud with CI/CD, infrastructure as code, monitoring and backups.</p></div><span class="row__k">Kubernetes · Terraform</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="cloud"><div><div class="row__t">Data &amp; BI</div><p class="row__d">One governed warehouse across ERP, CRM, e-commerce and marketing; executive dashboards refreshed hourly.</p></div><span class="row__k">BigQuery · Power BI</span></a>
+      <a class="row" href="#contact" data-chat-open data-cap="ai"><div><div class="row__t">Integrations &amp; APIs</div><p class="row__d">Any two systems, talking: SAP, Salesforce, HubSpot, Stripe, WhatsApp, Microsoft 365, Google Workspace.</p></div><span class="row__k">REST · GraphQL · EDI</span></a>
+    </div>
+    <p class="body mute" style="margin:28px auto 0">Industries we know well: legal, fintech and payments, trading and distribution, service companies, healthcare, logistics, retail and e-commerce, real estate and facilities, hospitality, education, manufacturing.</p>
+  </div>
+</section>
+
+<!-- ============ Why (centred statement + three reasons) ============ -->
+<section class="sec center" id="why">
+  <div class="wrap" data-in>
+    <p class="hand rise">Why KALCODE?</p>
+    <h2 class="d2" data-words style="margin:18px auto 0;max-width:16ch">Built by engineers who have run the systems they build.</h2>
+    <div class="why">
+      <div class="rise" style="--d:.1s"><h3>Fixed, phased quotes</h3><p>Every project starts with a short discovery, so you sign off on a scope with a budget you can defend — before any build begins.</p></div>
+      <div class="rise" style="--d:.2s"><h3>Working software every two weeks</h3><p>Two-week sprints with demos you can react to. Nothing is a surprise at launch.</p></div>
+      <div class="rise" style="--d:.3s"><h3>We stay after go-live</h3><p>Monitoring, security updates, hosting and feature roadmaps on a monthly plan, with KPI and ROI dashboards from day one.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ Process ============ -->
-<section class="panel panel--paper2 sec" id="process" data-nav-target>
-  <div class="panel__g" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d2" data-words>From a sentence to a product, in four stages.</h2>
-      <p class="lead mute rise" style="--d:.3s">You see working software every two weeks. Nothing is a surprise at launch.</p>
-    </div>
+<!-- ============ Process (violet panel, stacking cards) ============ -->
+<section class="panel panel--violet on-violet sec center" id="process">
+  <div class="wrap" data-in>
+    <p class="tagline tagline--ghost rise"><span>Process</span><span>4 stages</span></p>
+    <h2 class="d2" data-words style="margin:22px auto 0;max-width:14ch">From a sentence to a product.</h2>
     <div class="steps">
-      <article class="step step--1"><span class="step__n">01 / 04</span><div><h3 class="step__t">Strategy</h3><p class="step__p">Discovery workshops, technical feasibility and an architecture that will still be right in three years. You sign off on a scope with a budget you can defend.</p><div class="step__list"><div><b>Discovery</b>Goals, users, constraints, what success looks like</div><div><b>Scope &amp; roadmap</b>Phased plan with a fixed, staged quote</div><div><b>Architecture</b>Stack, integrations and security decided up front</div></div></div></article>
-      <article class="step step--2"><span class="step__n">02 / 04</span><div><h3 class="step__t">Design</h3><p class="step__p">UX research, a design system and a clickable prototype in front of real users — so the first thing your customers touch is already the right thing.</p><div class="step__list"><div><b>Design system</b>Brand, components and accessibility built in</div><div><b>Prototype</b>Real flows tested before a line of code</div><div><b>Sprint plan</b>Two-week increments with demos</div></div></div></article>
-      <article class="step step--3"><span class="step__n">03 / 04</span><div><h3 class="step__t">Build</h3><p class="step__p">Agile engineering with a release pipeline that ships safely every week — clean, tested code, security checks and zero-downtime deploys.</p><div class="step__list"><div><b>Engineering</b>Modern stack, reviewed and tested</div><div><b>QA &amp; security</b>Automated tests, penetration checks, compliance</div><div><b>Deployment</b>CI/CD, infrastructure as code, monitoring</div></div></div></article>
-      <article class="step step--4"><span class="step__n">04 / 04</span><div><h3 class="step__t">Launch &amp; grow</h3><p class="step__p">Launch day is a beginning. We stay on for adoption, training, scale and the next release — with KPI and ROI dashboards from day one.</p><div class="step__list"><div><b>Go-live</b>Zero-downtime launch, rollback ready</div><div><b>Adoption</b>Onboarding and support for your team</div><div><b>Growth</b>Analytics, iteration, new features on a cadence</div></div></div></article>
+      <article class="step"><span class="step__n">01 / 04</span><div><h3 class="step__t">Strategy</h3><p class="step__p">Discovery workshops, technical feasibility and an architecture that will still be right in three years.</p><div class="step__list"><div><b>Discovery</b>Goals, users, constraints, what success looks like</div><div><b>Scope &amp; roadmap</b>A phased plan with a fixed, staged quote</div><div><b>Architecture</b>Stack, integrations and security decided up front</div></div></div></article>
+      <article class="step"><span class="step__n">02 / 04</span><div><h3 class="step__t">Design</h3><p class="step__p">UX research, a design system and a clickable prototype in front of real users — so the first thing your customers touch is already the right thing.</p><div class="step__list"><div><b>Design system</b>Brand, components and accessibility built in</div><div><b>Prototype</b>Real flows tested before a line of code</div><div><b>Sprint plan</b>Two-week increments with demos</div></div></div></article>
+      <article class="step"><span class="step__n">03 / 04</span><div><h3 class="step__t">Build</h3><p class="step__p">Agile engineering with a release pipeline that ships safely every week — clean, tested code, security checks and zero-downtime deploys.</p><div class="step__list"><div><b>Engineering</b>Modern stack, reviewed and tested</div><div><b>QA &amp; security</b>Automated tests, penetration checks, compliance</div><div><b>Deployment</b>CI/CD, infrastructure as code, monitoring</div></div></div></article>
+      <article class="step"><span class="step__n">04 / 04</span><div><h3 class="step__t">Launch &amp; grow</h3><p class="step__p">Launch day is a beginning. We stay on for adoption, training, scale and the next release.</p><div class="step__list"><div><b>Go-live</b>Zero-downtime launch, rollback ready</div><div><b>Adoption</b>Onboarding and support for your team</div><div><b>Growth</b>Analytics, iteration, new features on a cadence</div></div></div></article>
     </div>
   </div>
 </section>
 
-<!-- ============ Work ============ -->
-<section class="sec" id="work" data-nav-target>
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d2" data-words>Work that runs businesses every day.</h2>
-      <p class="lead mute rise" style="--d:.3s">A selection across ERP, apps, fintech, healthcare, logistics, AI and cloud. Drag to browse.</p>
-    </div>
-    <div>
+<!-- ============ Work (dark panel, drag strip) ============ -->
+<section class="panel panel--ink on-dark sec center" id="work" style="margin-top:12px">
+  <div class="wrap" data-in>
+    <p class="tagline tagline--lime rise"><span>Work</span><span>12 case studies</span></p>
+    <h2 class="d2" data-words style="margin:22px auto 0;max-width:14ch">Software that runs businesses every day.</h2>
+    <p class="note rise" style="--d:.3s;margin-top:18px"><span class="hand">Drag to browse</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 14c10 2 20 10 26 22M34 36l-8-2M34 36l2-8"/></svg></p>
+    <div style="margin-top:28px">
       <div class="strip" tabindex="0" aria-label="Case studies">
-        <article class="card" style="--c:#3d3dff"><span class="card__k">ERP · service companies</span><h3 class="card__t">End-to-end ERP for service businesses</h3><p class="card__p">Quotes, contracts, field jobs, timesheets, invoicing and accounting in one system, replacing spreadsheets and three disconnected tools. Role-based dashboards for owners, managers and technicians.</p><div class="card__tags"><span>Odoo</span><span>PostgreSQL</span><span>Microsoft 365</span><span>Audit trails</span></div></article>
-        <article class="card" style="--c:#19b58a"><span class="card__k">ERP · trading &amp; distribution</span><h3 class="card__t">Trading ERP with multi-warehouse inventory</h3><p class="card__p">Purchase-to-pay and order-to-cash flows, landed-cost tracking, multi-currency, barcode-driven stock moves and real-time margin reporting across branches.</p><div class="card__tags"><span>Odoo</span><span>Barcode/RFID</span><span>Power BI</span><span>SAP &amp; EDI</span></div></article>
-        <article class="card" style="--c:#ff5c8a"><span class="card__k">CRM · sales &amp; support</span><h3 class="card__t">CRM with pipeline automation</h3><p class="card__p">Lead capture from web, WhatsApp and email, scoring, automated follow-ups and a support desk with SLAs — connected to the ERP so sales sees stock and finance sees deals.</p><div class="card__tags"><span>Odoo CRM</span><span>WhatsApp Business API</span><span>HubSpot sync</span><span>Twilio</span></div></article>
-        <article class="card" style="--c:#2ad66a"><span class="card__k">AI · consumer app</span><h3 class="card__t">Oukul, an AI food-surplus sharing app</h3><p class="card__p">Connects restaurants, shops and households with surplus food to people nearby before it goes to waste. AI matches supply to demand and predicts pickup windows. Live on Android and iOS.</p><div class="card__tags"><span>Flutter</span><span>Firebase</span><span>Google Maps</span><span>App Store &amp; Play</span></div></article>
-        <article class="card" style="--c:#ffb13d"><span class="card__k">E-commerce · retail</span><h3 class="card__t">Shopify storefronts with ERP-synced inventory</h3><p class="card__p">Custom Shopify and Shopify Plus themes, headless storefronts, B2B price lists and two-way inventory and order sync with the client's ERP and accounting.</p><div class="card__tags"><span>Shopify Plus</span><span>Hydrogen</span><span>Stripe</span><span>Klaviyo</span></div></article>
-        <article class="card" style="--c:#3dd0ff"><span class="card__k">SaaS · multi-tenant</span><h3 class="card__t">Subscription SaaS for facility management</h3><p class="card__p">Tenant isolation, role-based access, subscription billing, white-label branding and a public API — built to onboard hundreds of companies without a manual step.</p><div class="card__tags"><span>Next.js</span><span>Stripe Billing</span><span>SSO</span><span>Kubernetes</span></div></article>
-        <article class="card" style="--c:#ff4d6d"><span class="card__k">Fintech · payments</span><h3 class="card__t">Payment collection and reconciliation</h3><p class="card__p">Card, wallet and bank-transfer collection with automated reconciliation against invoices, PCI-aware architecture and finance-team dashboards.</p><div class="card__tags"><span>Stripe</span><span>Network International</span><span>.NET</span><span>Azure</span></div></article>
-        <article class="card" style="--c:#19b58a"><span class="card__k">Healthcare · clinics</span><h3 class="card__t">Clinic management and patient app</h3><p class="card__p">Appointments, EMR, e-prescriptions, insurance claims and a patient app with reminders — encrypted, audited and role-based throughout.</p><div class="card__tags"><span>React</span><span>FHIR</span><span>Azure</span><span>Flutter</span></div></article>
-        <article class="card" style="--c:#b6ff3d"><span class="card__k">Logistics · IoT</span><h3 class="card__t">Fleet and delivery tracking with telematics</h3><p class="card__p">Live vehicle tracking, route optimisation, proof of delivery and driver apps, ingesting GPS/OBD telematics into a real-time operations dashboard.</p><div class="card__tags"><span>MQTT</span><span>TimescaleDB</span><span>Google Maps</span><span>Pub/Sub</span></div></article>
-        <article class="card" style="--c:#a35cff"><span class="card__k">AI · agents &amp; automation</span><h3 class="card__t">AI agents for back-office work</h3><p class="card__p">Agents that read emails and documents, draft replies, create ERP records, chase approvals and reconcile data — with human-in-the-loop controls and full audit trails.</p><div class="card__tags"><span>Claude</span><span>RAG</span><span>LangGraph</span><span>Odoo connector</span></div></article>
-        <article class="card" style="--c:#ffd23d"><span class="card__k">Data · BI</span><h3 class="card__t">Company-wide data platform and dashboards</h3><p class="card__p">A warehouse consolidating ERP, CRM, e-commerce and marketing data into governed models and executive dashboards refreshed every hour.</p><div class="card__tags"><span>BigQuery</span><span>dbt</span><span>Airflow</span><span>Power BI</span></div></article>
-        <article class="card" style="--c:#ffffff"><span class="card__k">Cloud · infrastructure</span><h3 class="card__t">Cloud migration, DevOps and security hardening</h3><p class="card__p">Lift-and-modernise migrations to Azure, AWS and Google Cloud with CI/CD, infrastructure as code, monitoring, backups and security baselines — plus ongoing managed IT.</p><div class="card__tags"><span>Azure</span><span>AWS</span><span>Terraform</span><span>GitHub Actions</span></div></article>
+        <article class="wcard" style="--c:#6840ff"><span class="tagline tagline--ghost"><span>ERP</span><span>service companies</span></span><h3 class="wcard__t">End-to-end ERP for service businesses</h3><p class="wcard__p">Quotes, contracts, field jobs, timesheets, invoicing and accounting in one system, replacing spreadsheets and three disconnected tools. Role-based dashboards for owners, managers and technicians.</p><div class="wcard__tags"><span>Odoo</span><span>PostgreSQL</span><span>Microsoft 365</span></div></article>
+        <article class="wcard" style="--c:#a1ff62"><span class="tagline tagline--ghost"><span>ERP</span><span>trading</span></span><h3 class="wcard__t">Trading ERP with multi-warehouse inventory</h3><p class="wcard__p">Purchase-to-pay and order-to-cash, landed costs, multi-currency, barcode-driven stock moves and real-time margin reporting across branches.</p><div class="wcard__tags"><span>Odoo</span><span>Barcode/RFID</span><span>Power BI</span><span>SAP &amp; EDI</span></div></article>
+        <article class="wcard" style="--c:#ff5c8a"><span class="tagline tagline--ghost"><span>CRM</span><span>sales</span></span><h3 class="wcard__t">CRM with pipeline automation</h3><p class="wcard__p">Lead capture from web, WhatsApp and email, scoring, automated follow-ups and a support desk with SLAs — connected to the ERP.</p><div class="wcard__tags"><span>Odoo CRM</span><span>WhatsApp Business API</span><span>HubSpot sync</span></div></article>
+        <article class="wcard" style="--c:#2ad66a"><span class="tagline tagline--ghost"><span>AI</span><span>consumer app</span></span><h3 class="wcard__t">Oukul, an AI food-surplus sharing app</h3><p class="wcard__p">Connects restaurants, shops and households with surplus food to people nearby. AI matches supply to demand and predicts pickup windows. Live on Android and iOS.</p><div class="wcard__tags"><span>Flutter</span><span>Firebase</span><span>Google Maps</span></div></article>
+        <article class="wcard" style="--c:#ffb13d"><span class="tagline tagline--ghost"><span>E-commerce</span><span>retail</span></span><h3 class="wcard__t">Shopify storefronts with ERP-synced inventory</h3><p class="wcard__p">Custom Shopify and Shopify Plus themes, headless storefronts, B2B price lists and two-way inventory and order sync with the ERP.</p><div class="wcard__tags"><span>Shopify Plus</span><span>Hydrogen</span><span>Stripe</span></div></article>
+        <article class="wcard" style="--c:#3dd0ff"><span class="tagline tagline--ghost"><span>SaaS</span><span>multi-tenant</span></span><h3 class="wcard__t">Subscription SaaS for facility management</h3><p class="wcard__p">Tenant isolation, role-based access, subscription billing, white-label branding and a public API — onboarding hundreds of companies without a manual step.</p><div class="wcard__tags"><span>Next.js</span><span>Stripe Billing</span><span>SSO</span></div></article>
+        <article class="wcard" style="--c:#ff4d6d"><span class="tagline tagline--ghost"><span>Fintech</span><span>payments</span></span><h3 class="wcard__t">Payment collection and reconciliation</h3><p class="wcard__p">Card, wallet and bank-transfer collection with automated reconciliation against invoices, PCI-aware architecture and finance dashboards.</p><div class="wcard__tags"><span>Stripe</span><span>Network International</span><span>.NET</span></div></article>
+        <article class="wcard" style="--c:#19b58a"><span class="tagline tagline--ghost"><span>Healthcare</span><span>clinics</span></span><h3 class="wcard__t">Clinic management and patient app</h3><p class="wcard__p">Appointments, EMR, e-prescriptions, insurance claims and a patient app with reminders — encrypted, audited and role-based throughout.</p><div class="wcard__tags"><span>React</span><span>FHIR</span><span>Azure</span></div></article>
+        <article class="wcard" style="--c:#b6ff3d"><span class="tagline tagline--ghost"><span>Logistics</span><span>IoT</span></span><h3 class="wcard__t">Fleet and delivery tracking with telematics</h3><p class="wcard__p">Live vehicle tracking, route optimisation, proof of delivery and driver apps, fed by GPS/OBD telematics into a real-time dashboard.</p><div class="wcard__tags"><span>MQTT</span><span>TimescaleDB</span><span>Google Maps</span></div></article>
+        <article class="wcard" style="--c:#a35cff"><span class="tagline tagline--ghost"><span>AI</span><span>agents</span></span><h3 class="wcard__t">AI agents for back-office work</h3><p class="wcard__p">Agents that read emails and documents, draft replies, create ERP records, chase approvals and reconcile data — with human-in-the-loop controls.</p><div class="wcard__tags"><span>Claude</span><span>RAG</span><span>Odoo connector</span></div></article>
+        <article class="wcard" style="--c:#ffd23d"><span class="tagline tagline--ghost"><span>Data</span><span>BI</span></span><h3 class="wcard__t">Company-wide data platform and dashboards</h3><p class="wcard__p">A warehouse consolidating ERP, CRM, e-commerce and marketing data into governed models and executive dashboards refreshed hourly.</p><div class="wcard__tags"><span>BigQuery</span><span>dbt</span><span>Power BI</span></div></article>
+        <article class="wcard" style="--c:#ffffff"><span class="tagline tagline--ghost"><span>Cloud</span><span>infrastructure</span></span><h3 class="wcard__t">Cloud migration, DevOps and security hardening</h3><p class="wcard__p">Migrations to Azure, AWS and Google Cloud with CI/CD, infrastructure as code, monitoring, backups and security baselines.</p><div class="wcard__tags"><span>Azure</span><span>AWS</span><span>Terraform</span></div></article>
       </div>
-      <div class="strip__hint"><span>12 case studies</span><div class="strip__btns"><button type="button" data-strip-prev aria-label="Previous"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-strip-next aria-label="Next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+      <div class="strip__ctl"><span>Dubai · GCC · UK · worldwide</span><div class="strip__btns"><button type="button" data-strip-prev aria-label="Previous"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" data-strip-next aria-label="Next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
     </div>
   </div>
 </section>
 
-<!-- ============ Results ============ -->
-<section class="panel panel--ink sec" id="results" data-nav-target>
-  <div class="panel__g" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d2" data-words>Results you can put in a board deck.</h2>
-      <p class="lead mute rise" style="--d:.3s">Every engagement ships with a reporting dashboard. These are typical outcomes across recent projects.</p>
-    </div>
-    <div class="nums" data-in>
+<!-- ============ Results + partners ============ -->
+<section class="sec center" id="results">
+  <div class="wrap" data-in>
+    <p class="tagline rise"><span>Results</span><span>typical outcomes</span></p>
+    <h2 class="d2" data-words style="margin:22px auto 0;max-width:14ch">Numbers you can put in a board deck.</h2>
+    <div class="nums">
       <div class="num rise"><b>59%</b><span>faster time to market</span></div>
       <div class="num rise" style="--d:.08s"><b>48%</b><span>lower operating cost</span></div>
       <div class="num rise" style="--d:.16s"><b>99.98%</b><span>uptime across deployments</span></div>
       <div class="num rise" style="--d:.24s"><b>4.2×</b><span>average return on investment, 12 months after launch</span></div>
     </div>
-  </div>
-</section>
-
-<!-- ============ Partners ============ -->
-<section class="sec sec--tight" id="partners">
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d3" data-words>Certified with the platforms your business already runs on.</h2>
-      <p class="body mute rise" style="--d:.3s">Official partner status with Google, Google Cloud, Microsoft, Adobe and Shopify, and delivery experience across the wider enterprise stack: AWS, Azure, Odoo, SAP, Salesforce, HubSpot, Stripe, Twilio, Flutter, React, .NET, Python, Kubernetes, Terraform, Claude, OpenAI, Gemini, Power BI, Looker.</p>
-    </div>
-    <div class="logos" data-in>
-      <div class="logo rise"><b>Google</b><span>Partner</span></div>
-      <div class="logo rise" style="--d:.06s"><b>Google Cloud</b><span>Partner</span></div>
-      <div class="logo rise" style="--d:.12s"><b>Microsoft</b><span>Partner</span></div>
-      <div class="logo rise" style="--d:.18s"><b>Adobe</b><span>Partner</span></div>
-      <div class="logo rise" style="--d:.24s"><b>Shopify</b><span>Partner</span></div>
+    <p class="lead mute rise" style="--d:.3s;margin-top:clamp(40px,6vw,80px)">Certified with the platforms your business already runs on.</p>
+    <div class="logos rise" style="--d:.4s">
+      <span>Google<small>Partner</small></span><span>Google Cloud<small>Partner</small></span><span>Microsoft<small>Partner</small></span><span>Adobe<small>Partner</small></span><span>Shopify<small>Partner</small></span>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="sec" id="faq" data-nav-target>
-  <div class="wrap">
-    <div class="shead" data-in>
-      <h2 class="d2" data-words>Questions we get before every project.</h2>
-      <p class="lead mute rise" style="--d:.3s">Cost, timelines, technology, and what happens after launch.</p>
-    </div>
+<section class="sec center" id="faq" style="padding-top:0">
+  <div class="wrap" data-in>
+    <h2 class="d3" data-words style="margin-inline:auto;max-width:22ch">Questions we get before every project.</h2>
     <div class="faq">
       <details><summary>How much does custom software or an ERP cost?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">It depends on scope. As a guide: a CRM or focused business app typically starts from a few thousand dollars over 6–10 weeks; an ERP implementation for a service or trading company usually runs 3–6 months; a mobile app MVP takes 8–14 weeks. Every project starts with a short discovery so you get a fixed, phased quote before any build begins.</div></details>
-      <details><summary>Which technologies do you use?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">We choose the stack to fit the problem: Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud for infrastructure; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring.</div></details>
-      <details><summary>Can you build AI agents or automation for my business?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. We build agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data, and automate back-office workflows — always with human approval steps and audit trails. We also add AI assistants to websites and apps.</div></details>
+      <details><summary>Which technologies do you use?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">We choose the stack to fit the problem: Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring.</div></details>
+      <details><summary>Can you build AI agents or automation for my business?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. We build agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data, and automate back-office workflows — always with human approval steps and audit trails.</div></details>
       <details><summary>Do you integrate with the systems we already use?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. We connect ERPs, CRMs, e-commerce, accounting, payment gateways, WhatsApp, Microsoft 365 and Google Workspace through APIs, webhooks and EDI — including SAP, Salesforce, HubSpot, Shopify, Stripe and Odoo.</div></details>
-      <details><summary>What is your development process?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Strategy (discovery, scope, architecture), then Design (design system, clickable prototype, sprint plan), then Build (agile engineering, QA, security, CI/CD), then Launch and grow (go-live, adoption, growth). You see working software every two weeks, and every project ships with KPI and ROI dashboards.</div></details>
       <details><summary>Do you provide support after launch?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. Managed support, monitoring, security updates, hosting management and feature roadmaps are available on monthly plans, so the product keeps improving after go-live.</div></details>
       <details><summary>Where are you based, and who do you work with?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">We are based in Dubai, United Arab Emirates, and work with clients across the UAE, the GCC, the United Kingdom and worldwide. Most projects run remotely with on-site workshops where they help.</div></details>
       <details><summary>How do I get a quote?<i><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Use the chat on this page, message us on WhatsApp, or email reach@kalcode.com with a few lines about your project. We reply within one working day with a first take on approach, timeline and budget.</div></details>
@@ -205,51 +215,41 @@
   </div>
 </section>
 
-<!-- ============ CTA + footer ============ -->
-<section class="panel panel--ink sec cta" id="contact" data-nav-target>
-  <div class="panel__g" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="cta__grid">
-      <div data-in>
-        <h2 class="d1" data-words>Tell us what you're building.</h2>
-        <p class="lead mute rise" style="--d:.4s;margin-top:28px">We reply within one working day with a first take on approach, timeline and budget.</p>
-        <div class="hero__cta rise" style="--d:.55s;margin-top:28px">
-          <a class="btn btn--paper" href="#contact" data-chat-open>
-            <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
-            <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
-          </a>
-          <a class="btn btn--ghost" href="https://wa.me/971523043799" target="_blank" rel="noopener">
-            <span class="roll"><span>WhatsApp us</span><span aria-hidden="true">WhatsApp us</span></span>
-            <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
-          </a>
-        </div>
-      </div>
-      <div class="cta__list" data-in>
-        <a class="rise" href="mailto:reach@kalcode.com"><span>reach@kalcode.com</span><span>email</span></a>
-        <a class="rise" style="--d:.06s" href="https://wa.me/971523043799" target="_blank" rel="noopener"><span>+971 52 304 3799</span><span>whatsapp</span></a>
-        <a class="rise" style="--d:.12s" href="https://www.linkedin.com/company/kalcode-ltd" target="_blank" rel="noopener"><span>KALCODE on LinkedIn</span><span>linkedin</span></a>
-        <a class="rise" style="--d:.18s" href="https://share.oukul.com" target="_blank" rel="noopener"><span>Oukul app</span><span>product</span></a>
-        <a class="rise" style="--d:.24s" href="#"><span>Dubai, United Arab Emirates</span><span>office</span></a>
-      </div>
+<!-- ============ CTA + footer (dark panel) ============ -->
+<section class="panel panel--ink on-dark sec center cta" id="contact" style="margin-bottom:12px">
+  <div class="wrap" data-in>
+    <p class="hand rise">Let's talk</p>
+    <h2 class="d1" data-words style="margin-top:18px">Tell us what you're building.</h2>
+    <p class="lead mute rise" style="--d:.4s;margin:24px auto 0">We reply within one working day with a first take on approach, timeline and budget.</p>
+    <div class="hero__cta rise" style="--d:.5s">
+      <a class="btn btn--lg" href="#contact" data-chat-open>
+        <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
+        <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
+      </a>
+      <a class="btn btn--white btn--lg" href="https://wa.me/971523043799" target="_blank" rel="noopener">
+        <span class="roll"><span>WhatsApp us</span><span aria-hidden="true">WhatsApp us</span></span>
+        <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
+      </a>
     </div>
-    <footer class="foot">
-      <div class="foot__top">
-        <span>© <span data-year>2026</span> KALCODE. Custom software, ERP, CRM, apps, AI and cloud.</span>
-        <span><a href="https://www.facebook.com/people/Kalcode/61583678490540/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/company/kalcode-ltd" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/KALCODE-LTD" target="_blank" rel="noopener">GitHub</a></span>
-      </div>
-      <div class="foot__mark" aria-hidden="true">&lt;<span>KALCODE</span>/&gt;</div>
-    </footer>
+    <div class="cta__list rise" style="--d:.6s">
+      <a href="mailto:reach@kalcode.com">reach@kalcode.com</a>
+      <a href="https://wa.me/971523043799" target="_blank" rel="noopener">+971 52 304 3799</a>
+      <a href="https://www.linkedin.com/company/kalcode-ltd" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/people/Kalcode/61583678490540/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://share.oukul.com" target="_blank" rel="noopener">Oukul app</a>
+    </div>
   </div>
+  <footer class="foot">
+    <div class="foot__mark" aria-hidden="true">&lt;<span>KALCODE</span>/&gt;</div>
+    <div class="foot__meta">
+      <span>© <span data-year>2026</span> KALCODE</span>
+      <span>Dubai, United Arab Emirates</span>
+      <span>Custom software · ERP · CRM · apps · AI · cloud</span>
+      <a href="https://github.com/KALCODE-LTD" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </footer>
 </section>
 </main>
-
-<!-- floating bar (mobile) -->
-<div class="fab">
-  <a class="btn btn--sm" href="#contact" data-chat-open>
-    <span class="roll"><span>Start a project</span><span aria-hidden="true">Start a project</span></span>
-    <span class="tile"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 16 16 4M7 4h9v9"/></svg></span>
-  </a>
-</div>
 
 <!-- chat panel -->
 <div class="chat__back" data-chat-close></div>
@@ -272,10 +272,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much does custom software or an ERP cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on scope. A CRM or focused business app typically starts from a few thousand dollars over 6–10 weeks; an ERP implementation for a service or trading company usually runs 3–6 months; a mobile app MVP takes 8–14 weeks. Every project starts with a short discovery so you get a fixed, phased quote before any build begins."}},
-{"@type":"Question","name":"Which technologies do you use?","acceptedAnswer":{"@type":"Answer","text":"Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring."}},
+{"@type":"Question","name":"Which technologies do you use?","acceptedAnswer":{"@type":"Answer","text":"Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents."}},
 {"@type":"Question","name":"Can you build AI agents or automation for my business?","acceptedAnswer":{"@type":"Answer","text":"Yes. We build agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data, and automate back-office workflows — always with human approval steps and audit trails."}},
 {"@type":"Question","name":"Do you integrate with the systems we already use?","acceptedAnswer":{"@type":"Answer","text":"Yes. We connect ERPs, CRMs, e-commerce, accounting, payment gateways, WhatsApp, Microsoft 365 and Google Workspace through APIs, webhooks and EDI — including SAP, Salesforce, HubSpot, Shopify, Stripe and Odoo."}},
-{"@type":"Question","name":"What is your development process?","acceptedAnswer":{"@type":"Answer","text":"Strategy, Design, Build, then Launch and grow. You see working software every two weeks, and every project ships with KPI and ROI dashboards."}},
 {"@type":"Question","name":"Do you provide support after launch?","acceptedAnswer":{"@type":"Answer","text":"Yes. Managed support, monitoring, security updates, hosting management and feature roadmaps are available on monthly plans."}},
 {"@type":"Question","name":"Where are you based, and who do you work with?","acceptedAnswer":{"@type":"Answer","text":"Dubai, United Arab Emirates, working with clients across the UAE, the GCC, the United Kingdom and worldwide."}},
 {"@type":"Question","name":"How do I get a quote?","acceptedAnswer":{"@type":"Answer","text":"Use the chat on kalcode.com, message us on WhatsApp, or email reach@kalcode.com. We reply within one working day."}}
