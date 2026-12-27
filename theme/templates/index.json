@@ -200,8 +200,8 @@
         "org_name": "KALCODE",
         "org_alt": "KALCODE for Computer Systems & Communication Equipment Software Design",
         "org_desc": "KALCODE is a custom software development and IT services company building ERP, CRM, mobile apps, e-commerce, AI agents, cloud infrastructure and automation for enterprises and small businesses. Certified Google, Google Cloud, Microsoft, Adobe and Shopify partner.",
-        "phone": "+44 7471 921462",
-        "email": "",
+        "phone": "+971 52 304 3799",
+        "email": "reach@kalcode.com",
         "city": "Dubai",
         "country": "AE",
         "area": "United Arab Emirates|GCC|United Kingdom|Worldwide",
@@ -219,7 +219,7 @@
         "heading": "Let's build what's next.",
         "text": "Share your requirements and our team will respond within one business day with an initial assessment of approach, timeline, and budget.",
         "btn_1_label": "Schedule a consultation",
-        "btn_1_link": "https://wa.me/447471921462",
+        "btn_1_link": "https://wa.me/971523043799",
         "btn_2_label": "View our products",
         "btn_2_link": "shopify://collections/all",
         "bg": "#ffffff",
@@ -272,7 +272,7 @@
         "welcome": "Hello, I'm the KALCODE assistant. Describe what you're looking to build, and I'll outline how our team would approach it. If you'd like a quote, I can collect a few details to pass along.",
         "suggestions": "I need an ERP|Build a mobile app|Automate my back office|Get a quote",
         "placeholder": "Describe your idea…",
-        "whatsapp": "https://wa.me/447471921462"
+        "whatsapp": "https://wa.me/971523043799"
       }
     }
   },

@@ -80,4 +80,4 @@ Cloudflare Worker in `../worker/` (`src/index.js`, `wrangler.toml`, `README.md`)
 - Deploy the Worker; set `endpoint` on both assistant sections.
 - FAQ section: fill `email` (reach@kalcode.com); `same_as` already has LinkedIn + Facebook.
 - Homepage meta title/description: Online Store → Preferences (not a theme file).
-- Consider swapping the UK WhatsApp (+44 7471 921462) in `cta`/`fcta` for the UAE number if preferred.
+- Contact points everywhere: WhatsApp +971 52 304 3799 (wa.me/971523043799) and reach@kalcode.com — set in `templates/index.json` (faq.phone/email, cta.btn_1_link, fcta.whatsapp) and in `docs/`.
