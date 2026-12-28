@@ -120,6 +120,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 /* reel: draggable row of screens */
 .reel{margin-top:56px;overflow:hidden}
 @media(min-width:900px){.reel{margin-top:80px}}
+.reel__drift{width:max-content}
+@supports (animation-timeline:view()){.reel__drift{animation:reeldrift linear both;animation-timeline:view();animation-range:entry 0% cover 55%}}
+@keyframes reeldrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-220px,0,0)}}
 .reel__track{display:flex;gap:16px;padding-inline:clamp(20px,3.4vw,48px);width:max-content;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;will-change:transform}
 .reel__track:active{cursor:grabbing}
 .scr{position:relative;flex:none;contain:paint;width:clamp(260px,26vw,380px);aspect-ratio:4/5;border-radius:var(--r-lg);background:var(--ink);color:var(--paper);overflow:hidden;padding:22px;display:flex;flex-direction:column;gap:18px;transition:transform .6s var(--ease-out)}
@@ -157,12 +160,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .phone--reel img{border-radius:21px}
 .card__art--phone{height:340px;padding-top:24px}
 @media(min-width:900px){.card__art--phone{height:460px}}
-.card__art--phone .phone{transform:translateY(10px) rotate(-4deg)}
-.card:hover .card__art--phone .phone{transform:translateY(-6px) rotate(-2deg)}
+.card__art--phone{padding-top:32px}
+.card__art--phone .phone{width:min(270px,78%);transform:translateY(8px)}
+@media(hover:hover){.card:hover .card__art--phone .phone{transform:translateY(-8px)}}
 .film{overflow:hidden;border-radius:var(--r-lg);aspect-ratio:21/9;background:var(--sand)}
 .film img,.card__img{width:100%;height:100%;object-fit:cover;display:block}
 .card__img{aspect-ratio:5/3}
-[data-drift]{will-change:transform;transform:scale(1.12)}
+[data-drift]{transform:scale(1.12)}
+@supports (animation-timeline:view()){[data-drift]{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}}
+@keyframes drift{from{transform:scale(1.12) translateY(4%)}to{transform:scale(1.12) translateY(-4%)}}
 .row__s{display:block;margin-top:10px;font-size:14px;color:rgba(244,242,236,.45)}
 .row__k{padding:0;overflow:hidden;display:block}
 .row__k img{width:100%;height:100%;object-fit:cover;display:block}
@@ -383,7 +389,7 @@ body.chat-open{overflow:hidden}
   html{scroll-behavior:auto}
   .curtain{display:none}.cursor{display:none!important}.panel{opacity:1}body.has-cursor,body.has-cursor *{cursor:auto}
   .panel{clip-path:none!important}.show{height:auto}.show__pin{position:static;height:auto}.show__screen img{position:static;transform:none;display:none}.show__screen img:first-child{display:block}.show__steps li{position:static;opacity:1;visibility:visible;transform:none}.show__steps{display:grid;gap:12px}.show__steps li{grid-area:auto}
-  [data-parallax]{transform:none!important}.magnet{transform:none!important}
+  [data-parallax]{transform:none!important}.magnet{transform:none!important}.reel__drift,[data-drift]{animation:none!important}
   .mask>span,.rise,.panel,.row__t,.row__k,.scr,.indc{transition:none!important;transform:none!important;opacity:1!important}
   .loop,.mlogo__cur{animation:none}
   .roll>span,.tile>svg{transition:none}

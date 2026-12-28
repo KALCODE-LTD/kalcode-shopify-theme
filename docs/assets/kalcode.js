@@ -165,21 +165,6 @@
     });
   });
 
-  // photo drift: slow vertical parallax inside its frame
-  $$('[data-drift]').forEach(function (img) {
-    if (reduce) return;
-    var box = img.parentElement, top = 0, h = 0, last = null;
-    effects.push({
-      measure: function () { top = docTop(box); h = box.offsetHeight; },
-      frame: function (y) {
-        if (top + h < y || top > y + vh) return;
-        var p = (top - y + h / 2 - vh / 2) / vh;
-        var dy = Math.round(p * -6 * 10) / 10;
-        if (dy !== last) { last = dy; img.style.transform = 'scale(1.12) translateY(' + dy + '%)'; }
-      }
-    });
-  });
-
   // generic parallax
   $$('[data-parallax]').forEach(function (el) {
     if (reduce) return;
@@ -196,7 +181,7 @@
 
   // hero reel: drag with inertia, plus a slow drift as it scrolls in
   $$('.reel').forEach(function (reel) {
-    var track = $('.reel__track', reel), x = 0, startX = 0, startT = 0, drag = false, max = 0, vel = 0, lastX = 0, raf, top = 0, lastSet = null;
+    var track = $('.reel__track', reel), x = 0, startX = 0, startT = 0, drag = false, max = 0, vel = 0, lastX = 0, raf, lastSet = null;
     function set(v) { x = clamp(v, -max, 0); var r = Math.round(x * 10) / 10; if (r !== lastSet) { lastSet = r; track.style.transform = 'translate3d(' + r + 'px,0,0)'; } }
     track.addEventListener('pointerdown', function (e) { drag = true; startX = lastX = e.clientX; startT = x; vel = 0; track.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
     track.addEventListener('pointermove', function (e) { if (!drag) return; vel = e.clientX - lastX; lastX = e.clientX; set(startT + (e.clientX - startX)); });
@@ -207,15 +192,7 @@
     }
     track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
     track.addEventListener('click', function (e) { if (Math.abs(lastX - startX) > 6) e.preventDefault(); }, true);
-    effects.push({
-      measure: function () { max = Math.max(0, track.scrollWidth - reel.clientWidth); top = docTop(reel); set(x); },
-      frame: function (y) {
-        if (reduce || drag) return;
-        var p = clamp(1 - (top - y) / vh, 0, 1);
-        if (p <= 0 || p >= 1) return;
-        set(-p * Math.min(260, max));
-      }
-    });
+    effects.push({ measure: function () { max = Math.max(0, track.scrollWidth - reel.clientWidth); set(x); } });
   });
 
   // industries: pinned stage, horizontal travel driven by vertical scroll
@@ -268,7 +245,7 @@
     ticking = false;
     var y = window.scrollY;
     if (y === lastRunY) return; lastRunY = y;
-    for (var i = 0; i < effects.length; i++) effects[i].frame(y);
+    for (var i = 0; i < effects.length; i++) if (effects[i].frame) effects[i].frame(y);
   }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   function measure() {
