@@ -1,0 +1,61 @@
+{
+  "name": "KALCODE — website leads",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kalcode-lead",
+        "responseMode": "onReceived",
+        "options": { "allowedOrigins": "https://kalcode.com,https://www.kalcode.com" }
+      },
+      "name": "Website form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "a7c1f3e2-5b7d-4c2e-9f0a-kalcodelead1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $input.first().json.body || {};\nconst g = k => (b[k] || '').toString().trim();\nreturn [{ json: {\n  received: new Date().toISOString(),\n  name: g('name'), company: g('company'), email: g('email'), phone: g('phone'),\n  needs: g('need'), budget: g('budget') || 'Not decided', timeline: g('timeline'),\n  message: g('message'),\n  source: [g('utm_source'), g('utm_medium'), g('utm_campaign')].filter(Boolean).join(' / ') || (g('referrer') ? 'referral: ' + g('referrer') : 'direct'),\n  gclid: g('gclid'), page: g('page'),\n  whatsapp: g('phone') ? 'https://wa.me/' + g('phone').replace(/[^0-9]/g, '') : '',\n  status: 'New'\n} }];"
+      },
+      "name": "Format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "list", "value": "" },
+        "sheetName": { "__rl": true, "mode": "list", "value": "" },
+        "columns": { "mappingMode": "autoMapInputData", "value": {}, "matchingColumns": [], "schema": [] },
+        "options": {}
+      },
+      "name": "Log to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [500, -120]
+    },
+    {
+      "parameters": {
+        "resource": "opportunity",
+        "opportunityName": "={{ $json.name }}{{ $json.company ? ' — ' + $json.company : '' }}{{ $json.needs ? ' (' + $json.needs + ')' : '' }}",
+        "additionalFields": {
+          "email_from": "={{ $json.email }}",
+          "phone": "={{ $json.phone }}",
+          "description": "=Needs: {{ $json.needs }}\nBudget: {{ $json.budget }}\nTimeline: {{ $json.timeline }}\nSource: {{ $json.source }}\n\n{{ $json.message }}"
+        }
+      },
+      "name": "Create lead in Odoo CRM",
+      "type": "n8n-nodes-base.odoo",
+      "typeVersion": 1,
+      "position": [500, 120],
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "connections": {
+    "Website form": { "main": [[{ "node": "Format", "type": "main", "index": 0 }]] },
+    "Format": { "main": [[{ "node": "Log to Google Sheet", "type": "main", "index": 0 }, { "node": "Create lead in Odoo CRM", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}
