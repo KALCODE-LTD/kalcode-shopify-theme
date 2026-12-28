@@ -25,6 +25,9 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="curtain" aria-hidden="true"><span class="curtain__mark">&lt;/&gt;</span></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
 
 <header class="bar">
   <div class="bar__in">
@@ -48,7 +51,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero__top is-in">
-      <h1 class="d1 hero__h" data-words>Software made for the way <span class="l2">your business works.</span></h1>
+      <h1 class="d1 hero__h" data-words data-parallax="-0.12">Software made for the way <span class="l2">your business works.</span></h1>
       <div class="ind rise" style="--d:.5s">
         <span class="ind__circle" aria-hidden="true">&lt;/&gt;</span>
         <span class="ind__t">Built for<br><span class="ind__words" data-rotate><span>logistics companies</span><span>law firms</span><span>clinics &amp; hospitals</span><span>trading &amp; distribution</span><span>retail &amp; e-commerce</span><span>real estate</span><span>fintech &amp; payments</span><span>manufacturers</span><span>your industry</span></span></span>
@@ -63,7 +66,7 @@
     </div>
   </div>
   <div class="reel rise is-in" style="--d:.7s" aria-label="Examples of what we build">
-    <div class="reel__track">
+    <div class="reel__track" data-cursor="Drag">
       <div class="scr"><div class="scr__k"><span>ERP</span><span>Odoo</span></div><div class="scr__t">Sales, stock, finance and HR in one place</div><div class="scr__ui"><div class="scr__k"><span>Revenue this month</span></div><div class="ui-big">AED 4.2M</div><div class="ui-bars"><i style="height:35%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:92%"></i><i style="height:58%"></i><i style="height:66%"></i></div></div></div>
       <div class="scr scr--paper"><div class="scr__k"><span>Mobile app</span><span>Oukul · live on iOS &amp; Android</span></div><div class="scr__t">Food-surplus sharing, built by KALCODE</div><div class="phone phone--reel"><img src="img/oukul-champions.jpg" width="640" height="1385" alt="Oukul app home screen" loading="lazy"></div></div>
       <div class="scr scr--accent"><div class="scr__k"><span>AI agent</span><span>Claude · RAG</span></div><div class="scr__t">Answers from your own documents</div><div class="scr__ui"><div class="ui-chat"><span>Which supplier invoices are overdue?</span><span>Three — Al Noor (AED 18,400), Gulf Pack (AED 6,250), Sitco (AED 2,100). Draft reminders?</span><span>Yes, send for approval.</span></div></div></div>
@@ -81,7 +84,7 @@
     <span class="tag">What KALCODE is</span>
     <h2 class="d2" data-words style="max-width:13em">A software company that learns your business before it writes a line of code.</h2>
     <p class="d3" data-readalong style="margin-top:clamp(72px,10vw,150px);max-width:22em;margin-left:auto">Every industry runs on different rules — a clinic, a freight yard, a trading house and a law firm do not need the same system. We start from how your people actually work, then design, build and run software shaped to it. One team, from the first workshop to years after launch.</p>
-    <div class="film" data-in style="margin-top:clamp(88px,11vw,160px)"><img data-drift src="https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&fit=crop&w=1800&h=900&q=72" alt="A project team working together around laptops" loading="lazy"></div>
+    <div class="film" data-cursor="KALCODE" data-in style="margin-top:clamp(88px,11vw,160px)"><img data-drift src="https://images.unsplash.com/photo-1690378820474-b468b8ee64d3?auto=format&fit=crop&w=1800&h=900&q=72" alt="A project team working together around laptops" loading="lazy"></div>
     <div class="cards2">
       <div class="card">
         <div class="card__in"><h3 class="d3">Systems that run the company.</h3><p class="lead card__p">ERP, CRM, finance, HR, inventory and field operations — integrated, with role-based dashboards for owners, managers and staff.</p></div>
@@ -92,6 +95,28 @@
         <div class="card__art card__art--phone"><div class="phone"><img src="img/oukul-share.jpg" width="640" height="1385" alt="Oukul app — sharing a meal" loading="lazy"></div></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ Media showcase: Oukul ============ -->
+<section class="show" id="showcase" aria-label="Oukul app showcase">
+  <div class="show__pin">
+    <div class="show__head wrap"><span class="tag" style="margin-bottom:10px">Built and shipped by KALCODE</span><h2 class="d3 show__title">Oukul — one app, every neighbour fed.</h2></div>
+    <div class="show__phone"><div class="show__screen">
+      <img src="img/oukul-home.webp" width="640" height="1391" alt="Oukul home screen" loading="lazy">
+      <img src="img/oukul-way.webp" width="640" height="1391" alt="Choosing how to share" loading="lazy">
+      <img src="img/oukul-details.webp" width="640" height="1391" alt="Listing details" loading="lazy">
+      <img src="img/oukul-code.webp" width="640" height="1391" alt="Pickup code" loading="lazy">
+      <img src="img/oukul-share.webp" width="640" height="1391" alt="Sharing a meal" loading="lazy">
+    </div></div>
+    <ul class="show__steps wrap">
+      <li><b>Open the app</b><span>Surplus food from restaurants and neighbours, sorted by distance.</span></li>
+      <li><b>Choose a way to share</b><span>Restaurants list in bulk; households list one meal at a time.</span></li>
+      <li><b>One clear photo</b><span>AI fills in the rest: dietary tags, portion, pickup window.</span></li>
+      <li><b>Claim with a code</b><span>A six-digit code closes the loop at pickup. No chat needed.</span></li>
+      <li><b>Live on iOS and Android</b><span>Flutter, Firebase and Google Maps — designed, built and run by KALCODE.</span></li>
+    </ul>
+    <div class="show__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
@@ -126,7 +151,7 @@
   <div class="wrap" data-in>
     <div class="inds-pin" style="margin-top:0"><div class="inds-stage"><div class="inds-head"><span class="tag">Industries</span>
     <h2 class="d2" data-words style="max-width:12em">Customised to the rules of your industry.</h2>
-    <p class="lead mute rise" style="margin-top:24px;max-width:30em">The same engineering team, a different shape for every sector. Keep scrolling.</p></div><div class="inds" data-hscroll>
+    <p class="lead mute rise" style="margin-top:24px;max-width:30em">The same engineering team, a different shape for every sector. Keep scrolling.</p></div><div class="inds" data-hscroll data-cursor="Scroll">
       <div class="indc"><img class="indc__img" src="https://images.unsplash.com/photo-1781559818983-4180d744416a?auto=format&fit=crop&w=640&h=480&q=65" alt="" loading="lazy"><h3>Logistics &amp; fleet</h3><p>Dispatch, route optimisation, proof of delivery, telematics, driver apps.</p></div>
       <div class="indc"><img class="indc__img" src="https://images.unsplash.com/photo-1787532378729-fe4241197405?auto=format&fit=crop&w=640&h=480&q=65" alt="" loading="lazy"><h3>Legal</h3><p>Matter management, time and billing, document automation, client portals.</p></div>
       <div class="indc"><img class="indc__img" src="https://images.unsplash.com/photo-1758691463203-cce9d415b2b5?auto=format&fit=crop&w=640&h=480&q=65" alt="" loading="lazy"><h3>Healthcare</h3><p>Appointments, EMR, e-prescriptions, insurance claims, patient apps.</p></div>
@@ -191,13 +216,13 @@
     <span class="tag">Before you ask</span>
     <h2 class="d2" data-words style="max-width:10em">Questions we hear at the start of every project.</h2>
     <div class="faq">
-      <details><summary>How much does custom software or an ERP cost?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">It depends on scope. As a guide: a CRM or focused business app typically starts from a few thousand dollars over 6–10 weeks; an ERP implementation for a service or trading company usually runs 3–6 months; a mobile app MVP takes 8–14 weeks. Every project starts with a short discovery so you get a fixed, phased quote before any build begins.</div></details>
-      <details><summary>Which technologies do you use?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">We choose the stack to fit the problem: Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring.</div></details>
-      <details><summary>Can you build AI agents or automation for my business?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. We build agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data, and automate back-office workflows — always with human approval steps and audit trails.</div></details>
-      <details><summary>Do you integrate with the systems we already use?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. We connect ERPs, CRMs, e-commerce, accounting, payment gateways, WhatsApp, Microsoft 365 and Google Workspace through APIs, webhooks and EDI — including SAP, Salesforce, HubSpot, Shopify, Stripe and Odoo.</div></details>
-      <details><summary>Do you provide support after launch?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Yes. Managed support, monitoring, security updates, hosting management and feature roadmaps are available on monthly plans, so the product keeps improving after go-live.</div></details>
-      <details><summary>Where are you based, and who do you work with?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">We are based in Dubai, United Arab Emirates, and work with clients across the UAE, the GCC, the United Kingdom and worldwide. Most projects run remotely with on-site workshops where they help.</div></details>
-      <details><summary>How do I get a quote?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a">Use the chat on this page, message us on WhatsApp, or email reach@kalcode.com with a few lines about your project. We reply within one working day with a first take on approach, timeline and budget.</div></details>
+      <details><summary>How much does custom software or an ERP cost?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>It depends on scope. As a guide: a CRM or focused business app typically starts from a few thousand dollars over 6–10 weeks; an ERP implementation for a service or trading company usually runs 3–6 months; a mobile app MVP takes 8–14 weeks. Every project starts with a short discovery so you get a fixed, phased quote before any build begins.</div></div></details>
+      <details><summary>Which technologies do you use?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>We choose the stack to fit the problem: Odoo for ERP and CRM; Flutter and React Native for mobile; React, Next.js, .NET or Node.js for web and SaaS; Python for data and AI; PostgreSQL; Azure, AWS and Google Cloud; Shopify Plus for e-commerce; Claude, OpenAI and Gemini for AI agents. Everything is containerised with CI/CD, tests and monitoring.</div></div></details>
+      <details><summary>Can you build AI agents or automation for my business?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>Yes. We build agents that read documents and emails, create records in your ERP or CRM, answer customer questions from your own data, and automate back-office workflows — always with human approval steps and audit trails.</div></div></details>
+      <details><summary>Do you integrate with the systems we already use?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>Yes. We connect ERPs, CRMs, e-commerce, accounting, payment gateways, WhatsApp, Microsoft 365 and Google Workspace through APIs, webhooks and EDI — including SAP, Salesforce, HubSpot, Shopify, Stripe and Odoo.</div></div></details>
+      <details><summary>Do you provide support after launch?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>Yes. Managed support, monitoring, security updates, hosting management and feature roadmaps are available on monthly plans, so the product keeps improving after go-live.</div></div></details>
+      <details><summary>Where are you based, and who do you work with?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>We are based in Dubai, United Arab Emirates, and work with clients across the UAE, the GCC, the United Kingdom and worldwide. Most projects run remotely with on-site workshops where they help.</div></div></details>
+      <details><summary>How do I get a quote?<i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 3v14M3 10h14"/></svg></i></summary><div class="faq__a"><div>Use the chat on this page, message us on WhatsApp, or email reach@kalcode.com with a few lines about your project. We reply within one working day with a first take on approach, timeline and budget.</div></div></details>
     </div>
   </div>
 </section>

@@ -206,6 +206,71 @@
     document.fonts.ready.then(size); size();
   });
 
+  /* ---- page transition: lift the curtain once fonts are in ---- */
+  Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
+    requestAnimationFrame(function () { document.body.classList.add('is-ready'); });
+  });
+
+  /* ---- scroll progress line + generic parallax ---- */
+  var prog = $('.progress i'), pxs = $$('[data-parallax]');
+  function onScroll2() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (prog) prog.style.setProperty('--p', (max > 0 ? window.scrollY / max : 0).toFixed(4));
+    if (!reduce) pxs.forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+      var f = parseFloat(el.getAttribute('data-parallax')) || 0;
+      el.style.transform = 'translate3d(0,' + (window.scrollY * f).toFixed(1) + 'px,0)';
+    });
+  }
+  window.addEventListener('scroll', onScroll2, { passive: true }); onScroll2();
+
+  /* ---- media showcase: progress picks the screen ---- */
+  $$('.show').forEach(function (show) {
+    if (reduce) return;
+    var imgs = $$('.show__screen img', show), steps = $$('.show__steps li', show), dots = $$('.show__dots i', show), cur = -1;
+    function upd() {
+      var r = show.getBoundingClientRect(), span = show.offsetHeight - window.innerHeight;
+      var p = Math.max(0, Math.min(0.999, -r.top / (span || 1)));
+      var i = Math.floor(p * imgs.length);
+      if (i === cur) return; cur = i;
+      imgs.forEach(function (im, k) { im.classList.toggle('is-now', k === i); im.classList.toggle('is-past', k < i); });
+      steps.forEach(function (li, k) { li.classList.toggle('is-now', k === i); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-now', k === i); });
+    }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
+  });
+
+  /* ---- cursor: a dot that follows, grows over links, labels drag areas; magnetic buttons ---- */
+  var cur = $('.cursor');
+  if (cur && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    document.body.classList.add('has-cursor');
+    var label = $('span', cur), tx = -100, ty = -100, cx = -100, cy = -100, raf2;
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      var t = e.target.closest ? e.target.closest('[data-cursor]') : null;
+      var l = e.target.closest ? e.target.closest('a,button,summary,.row,.indc') : null;
+      cur.classList.toggle('is-label', !!t); cur.classList.toggle('is-link', !t && !!l);
+      if (t) label.textContent = t.getAttribute('data-cursor');
+      if (!raf2) raf2 = requestAnimationFrame(tick);
+    });
+    document.addEventListener('pointerdown', function () { cur.classList.add('is-down'); });
+    document.addEventListener('pointerup', function () { cur.classList.remove('is-down'); });
+    document.addEventListener('mouseleave', function () { tx = -100; ty = -100; });
+    function tick() {
+      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
+      cur.style.setProperty('--x', cx.toFixed(1) + 'px'); cur.style.setProperty('--y', cy.toFixed(1) + 'px');
+      raf2 = (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) ? requestAnimationFrame(tick) : null;
+    }
+    $$('.btn, .ind').forEach(function (b) {
+      b.classList.add('magnet');
+      b.addEventListener('pointermove', function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px)';
+      });
+      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+    });
+  }
+
   /* ---- chat ---- */
   function setChat(on) {
     document.body.classList.toggle('chat-open', on);
