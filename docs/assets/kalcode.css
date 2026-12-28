@@ -146,6 +146,32 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .ui-phone i{display:block;height:9px;border-radius:5px;background:currentColor;opacity:.18}
 .ui-phone i:first-child{width:50%;height:14px;opacity:.9}
 
+/* photos */
+.scr--img{padding:0}
+.scr--img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr__cap{position:absolute;inset:auto 0 0 0;padding:22px;background:linear-gradient(to top,rgba(26,24,19,.85),transparent);display:grid;gap:6px;font-size:14px}
+.scr__cap span+span{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.035em;line-height:1.05}
+.phone{width:min(250px,80%);margin-inline:auto;overflow:hidden;border-radius:38px;border:7px solid var(--ink);background:var(--ink);transition:transform .7s var(--ease-out)}
+.phone img{width:100%;border-radius:31px;display:block}
+.phone--reel{width:150px;margin:auto auto 0;border-width:5px;border-radius:26px;transform:translateY(22%)}
+.phone--reel img{border-radius:21px}
+.card__art--phone{height:340px;padding-top:24px}
+@media(min-width:900px){.card__art--phone{height:460px}}
+.card__art--phone .phone{transform:translateY(10px) rotate(-4deg)}
+.card:hover .card__art--phone .phone{transform:translateY(-6px) rotate(-2deg)}
+.film{overflow:hidden;border-radius:var(--r-lg);aspect-ratio:21/9;background:var(--sand)}
+.film img,.card__img{width:100%;height:100%;object-fit:cover;display:block}
+.card__img{aspect-ratio:5/3}
+[data-drift]{will-change:transform;transform:scale(1.12) translateY(var(--dy,0))}
+.row__s{display:block;margin-top:10px;font-size:14px;color:rgba(244,242,236,.45)}
+.row__k{padding:0;overflow:hidden}
+.row__k img{width:100%;height:100%;object-fit:cover;display:block}
+.indc{padding:14px 14px 20px}
+.indc__img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r-lg) - 8px);margin-bottom:18px;background:var(--sand)}
+.indc h3,.indc p{padding-inline:6px}
+.indc--accent{background:var(--accent);color:var(--accent-ink);justify-content:center;gap:12px}
+.indc--accent p{color:inherit;opacity:.75}
+
 /* ---- panels ---- */
 .panel{margin-inline:clamp(8px,1vw,16px);border-radius:var(--r-xl);transform:scaleX(.96);transform-origin:center;transition:transform 1s var(--ease)}
 .panel.is-in{transform:none}
@@ -227,7 +253,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .inds{margin-top:clamp(40px,5vw,64px);display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:720px){.inds{grid-template-columns:repeat(3,1fr);gap:16px}}
 @media(min-width:1100px){.inds{grid-template-columns:repeat(4,1fr)}}
-.indc{border-radius:var(--r-lg);background:var(--white);padding:22px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;transition:transform .5s var(--ease-out)}
+.indc{border-radius:var(--r-lg);background:var(--white);min-height:180px;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;transition:transform .5s var(--ease-out)}
 .indc:hover{transform:translateY(-4px)}
 .indc h3{font-size:clamp(20px,1.7vw,24px);letter-spacing:-.03em;font-weight:400;line-height:1.05}
 .indc p{font-size:15px;color:var(--ink-2);line-height:1.35}

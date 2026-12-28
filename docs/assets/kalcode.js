@@ -154,6 +154,21 @@
     }, { passive: true });
   });
 
+  /* ---- photo drift: a slow vertical parallax inside its frame ---- */
+  var drifts = $$('[data-drift]');
+  if (drifts.length && !reduce) {
+    var drift = function () {
+      var vh = window.innerHeight;
+      drifts.forEach(function (img) {
+        var r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5 across the viewport
+        img.style.setProperty('--dy', (p * -6).toFixed(2) + '%');
+      });
+    };
+    window.addEventListener('scroll', drift, { passive: true }); drift();
+  }
+
   /* ---- chat ---- */
   function setChat(on) {
     document.body.classList.toggle('chat-open', on);
