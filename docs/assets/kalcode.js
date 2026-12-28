@@ -179,20 +179,23 @@
     });
   });
 
-  // hero reel: drag with inertia, plus a slow drift as it scrolls in
+  // hero reel: native horizontal scroll (touch and trackpad); mouse users can also drag
   $$('.reel').forEach(function (reel) {
-    var track = $('.reel__track', reel), x = 0, startX = 0, startT = 0, drag = false, max = 0, vel = 0, lastX = 0, raf, lastSet = null;
-    function set(v) { x = clamp(v, -max, 0); var r = Math.round(x * 10) / 10; if (r !== lastSet) { lastSet = r; track.style.transform = 'translate3d(' + r + 'px,0,0)'; } }
-    track.addEventListener('pointerdown', function (e) { drag = true; startX = lastX = e.clientX; startT = x; vel = 0; track.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
-    track.addEventListener('pointermove', function (e) { if (!drag) return; vel = e.clientX - lastX; lastX = e.clientX; set(startT + (e.clientX - startX)); });
+    if (!fine) return;
+    var startX = 0, startL = 0, drag = false, vel = 0, lastX = 0, raf;
+    reel.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      drag = true; startX = lastX = e.clientX; startL = reel.scrollLeft; vel = 0; cancelAnimationFrame(raf);
+      reel.classList.add('is-drag'); reel.setPointerCapture(e.pointerId);
+    });
+    reel.addEventListener('pointermove', function (e) { if (!drag) return; vel = lastX - e.clientX; lastX = e.clientX; reel.scrollLeft = startL - (e.clientX - startX); });
     function up() {
-      if (!drag) return; drag = false;
-      var v = vel * 1.2;
-      (function inertia() { if (Math.abs(v) < 0.3) return; set(x + v); v *= 0.93; raf = requestAnimationFrame(inertia); })();
+      if (!drag) return; drag = false; reel.classList.remove('is-drag');
+      var v = vel * 1.1;
+      (function inertia() { if (Math.abs(v) < 0.4) return; reel.scrollLeft += v; v *= 0.93; raf = requestAnimationFrame(inertia); })();
     }
-    track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
-    track.addEventListener('click', function (e) { if (Math.abs(lastX - startX) > 6) e.preventDefault(); }, true);
-    effects.push({ measure: function () { max = Math.max(0, track.scrollWidth - reel.clientWidth); set(x); } });
+    reel.addEventListener('pointerup', up); reel.addEventListener('pointercancel', up);
+    reel.addEventListener('click', function (e) { if (Math.abs(lastX - startX) > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
   });
 
   // industries: pinned stage, horizontal travel driven by vertical scroll
