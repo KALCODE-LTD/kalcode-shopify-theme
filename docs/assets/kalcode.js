@@ -1,12 +1,18 @@
-/* KALCODE — kalcode.com motion. No dependencies. */
+/* KALCODE — kalcode.com motion. No dependencies.
+   One scroll loop: geometry is measured once (and on resize), every scroll effect
+   reads cached numbers and writes only when its value changes. */
 (function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var vh = window.innerHeight, vw = window.innerWidth;
+  var docTop = function (el) { var r = el.getBoundingClientRect(); return r.top + window.scrollY; };
 
   /* ---- typing logo: <KALCODE/> ⇄ </> ---- */
-  function motionLogo(el) {
+  $$('[data-mlogo]').forEach(function (el) {
     var word = el.getAttribute('data-word') || 'KALCODE';
     var o = $('[data-open]', el), m = $('[data-mid]', el), c = $('[data-close]', el);
     if (!o || !m || !c) return;
@@ -16,8 +22,7 @@
     var k = function () { return T.key + Math.random() * T.jitter; };
     (async function loop() {
       for (;;) {
-        o.textContent = ''; m.textContent = ''; c.textContent = '';
-        o.textContent = '<'; await wait(k());
+        o.textContent = '<'; m.textContent = ''; c.textContent = ''; await wait(k());
         for (var i = 1; i <= word.length; i++) { m.textContent = word.slice(0, i); await wait(k()); }
         c.textContent = '/'; await wait(k()); c.textContent = '/>'; await wait(T.holdFull);
         c.textContent = '/'; await wait(T.del); c.textContent = ''; await wait(T.del);
@@ -27,29 +32,21 @@
         o.textContent = ''; await wait(T.del * 3);
       }
     })();
-  }
-  $$('[data-mlogo]').forEach(motionLogo);
+  });
 
   /* ---- word masks ---- */
+  var esc = function (w) { return w.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   $$('[data-words]').forEach(function (el) {
     var html = '', idx = 0;
+    var words = function (text) {
+      return text.split(/(\s+)/).map(function (w) {
+        if (!w) return ''; if (/^\s+$/.test(w)) return ' ';
+        return '<span class="mask"><span style="--i:' + (idx++) + '">' + esc(w) + '</span></span>';
+      }).join('');
+    };
     el.childNodes.forEach(function (n) {
-      if (n.nodeType === 3) {
-        n.textContent.split(/(\s+)/).forEach(function (w) {
-          if (!w) return;
-          if (/^\s+$/.test(w)) { html += ' '; return; }
-          html += '<span class="mask"><span style="--i:' + (idx++) + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>';
-        });
-      } else if (n.nodeType === 1) {
-        var cls = n.className ? ' ' + n.className : '';
-        var inner = '';
-        n.textContent.split(/(\s+)/).forEach(function (w) {
-          if (!w) return;
-          if (/^\s+$/.test(w)) { inner += ' '; return; }
-          inner += '<span class="mask"><span style="--i:' + (idx++) + '">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span></span>';
-        });
-        html += '<span class="' + cls.trim() + '">' + inner + '</span>';
-      }
+      if (n.nodeType === 3) html += words(n.textContent);
+      else if (n.nodeType === 1) html += '<span class="' + (n.className || '') + '">' + words(n.textContent) + '</span>';
     });
     el.innerHTML = html;
   });
@@ -57,42 +54,17 @@
   /* ---- read-along paragraphs ---- */
   $$('[data-readalong]').forEach(function (el) {
     el.classList.add('readalong');
-    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + w + '</span>'; }).join(' ');
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join(' ');
   });
 
   /* ---- reveal on enter ---- */
   var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
   $$('[data-in], .panel').forEach(function (el) { io.observe(el); });
 
-  /* ---- scroll: bar hides when reading down; read-along; nav current ---- */
-  var bar = $('.bar'), lastY = window.scrollY, navs = $$('.nav[href^="#"]');
-  var sections = navs.map(function (a) { return $(a.getAttribute('href')); });
-  var ra = $$('.readalong');
-  function onScroll() {
-    var y = window.scrollY;
-    if (bar) {
-      if (y > lastY + 4 && y > 160) bar.classList.add('is-away');
-      else if (y < lastY - 4 || y < 160) bar.classList.remove('is-away');
-    }
-    lastY = y;
-    // read-along: words brighten as the paragraph passes the lower third
-    ra.forEach(function (p) {
-      var r = p.getBoundingClientRect(), vh = window.innerHeight;
-      var t = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
-      var words = p.children, n = Math.round(Math.max(0, Math.min(1, t)) * words.length);
-      for (var i = 0; i < words.length; i++) words[i].classList.toggle('is-read', i < n);
-    });
-    // current section
-    var cur = -1;
-    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= window.innerHeight * 0.4) cur = i; });
-    navs.forEach(function (a, i) { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  /* ---- loop bands ---- */
+  $$('[data-loop]').forEach(function (el) { el.innerHTML += el.innerHTML; });
 
   /* ---- rotating industry words ---- */
   $$('[data-rotate]').forEach(function (el) {
@@ -100,8 +72,8 @@
     var i = 0; words[0].classList.add('is-now');
     if (reduce) return;
     setInterval(function () {
-      words[i].classList.remove('is-now'); words[i].classList.add('is-gone');
       var prev = i; i = (i + 1) % words.length;
+      words[prev].classList.remove('is-now'); words[prev].classList.add('is-gone');
       words[i].classList.remove('is-gone'); words[i].classList.add('is-now');
       setTimeout(function () { words[prev].classList.remove('is-gone'); }, 700);
     }, 2200);
@@ -110,9 +82,8 @@
   /* ---- count up ---- */
   $$('[data-count]').forEach(function (el) {
     var to = parseFloat(el.getAttribute('data-count')), dec = (el.getAttribute('data-dec') || 0) | 0, suf = el.getAttribute('data-suffix') || '';
-    var done = false;
     var o = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting || done) return; done = true; o.disconnect();
+      if (!es[0].isIntersecting) return; o.disconnect();
       if (reduce) { el.textContent = to.toFixed(dec) + suf; return; }
       var t0 = performance.now(), dur = 1400;
       (function tick(t) {
@@ -124,18 +95,110 @@
     o.observe(el);
   });
 
-  /* ---- loop bands: content written twice, slides by half ---- */
-  $$('[data-loop]').forEach(function (el) {
-    el.innerHTML += el.innerHTML;
+  /* ---- footer wordmark: measured to fill the viewport ---- */
+  var fits = $$('[data-fit]');
+  function fitMarks() {
+    fits.forEach(function (el) {
+      el.style.fontSize = '100px';
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var w = rg.getBoundingClientRect().width || el.scrollWidth;
+      el.style.fontSize = (100 * (vw - 8) / w) + 'px';
+      el.classList.add('is-fit');
+    });
+  }
+
+  /* =====================================================================
+     Scroll effects. Each one has measure() (layout reads, run on resize)
+     and frame(y) (pure math + minimal writes, run once per animation frame).
+     ===================================================================== */
+  var effects = [];
+
+  // floating bar hides on the way down
+  (function () {
+    var bar = $('.bar'); if (!bar) return;
+    var lastY = window.scrollY, away = false;
+    effects.push({ frame: function (y) {
+      var want = y > lastY + 4 && y > 160 ? true : (y < lastY - 4 || y < 160) ? false : away;
+      lastY = y;
+      if (want !== away) { away = want; bar.classList.toggle('is-away', away); }
+    } });
+  })();
+
+  // progress line
+  (function () {
+    var el = $('.progress i'); if (!el) return;
+    var max = 1, last = -1;
+    effects.push({
+      measure: function () { max = Math.max(1, document.documentElement.scrollHeight - vh); },
+      frame: function (y) { var p = Math.round(clamp(y / max, 0, 1) * 500) / 500; if (p !== last) { last = p; el.style.transform = 'scaleX(' + p + ')'; } }
+    });
+  })();
+
+  // nav current section
+  (function () {
+    var navs = $$('.nav[href^="#"]'); if (!navs.length) return;
+    var secs = navs.map(function (a) { return $(a.getAttribute('href')); }), tops = [], cur = -2;
+    effects.push({
+      measure: function () { tops = secs.map(function (s) { return s ? docTop(s) : Infinity; }); },
+      frame: function (y) {
+        var i = -1, line = y + vh * 0.4;
+        for (var k = 0; k < tops.length; k++) if (tops[k] <= line) i = k;
+        if (i === cur) return; cur = i;
+        navs.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }
+    });
+  })();
+
+  // read-along: words brighten as the paragraph passes the lower third
+  $$('.readalong').forEach(function (p) {
+    var words = p.children, n = 0, top = 0, h = 0;
+    effects.push({
+      measure: function () { top = docTop(p); h = p.offsetHeight; },
+      frame: function (y) {
+        var t = (y + vh * 0.85 - top) / (h + vh * 0.35);
+        var want = Math.round(clamp(t, 0, 1) * words.length);
+        if (want === n) return;
+        var a = Math.min(n, want), b = Math.max(n, want), on = want > n;
+        for (var i = a; i < b; i++) words[i].classList.toggle('is-read', on);
+        n = want;
+      }
+    });
   });
 
-  /* ---- drag reel ---- */
+  // photo drift: slow vertical parallax inside its frame
+  $$('[data-drift]').forEach(function (img) {
+    if (reduce) return;
+    var box = img.parentElement, top = 0, h = 0, last = null;
+    effects.push({
+      measure: function () { top = docTop(box); h = box.offsetHeight; },
+      frame: function (y) {
+        if (top + h < y || top > y + vh) return;
+        var p = (top - y + h / 2 - vh / 2) / vh;
+        var dy = Math.round(p * -6 * 10) / 10;
+        if (dy !== last) { last = dy; img.style.transform = 'scale(1.12) translateY(' + dy + '%)'; }
+      }
+    });
+  });
+
+  // generic parallax
+  $$('[data-parallax]').forEach(function (el) {
+    if (reduce) return;
+    var f = parseFloat(el.getAttribute('data-parallax')) || 0, top = 0, h = 0, last = null;
+    effects.push({
+      measure: function () { top = docTop(el); h = el.offsetHeight; },
+      frame: function (y) {
+        if (top + h + 300 < y || top > y + vh + 300) return;
+        var v = Math.round(y * f);
+        if (v !== last) { last = v; el.style.transform = 'translate3d(0,' + v + 'px,0)'; }
+      }
+    });
+  });
+
+  // hero reel: drag with inertia, plus a slow drift as it scrolls in
   $$('.reel').forEach(function (reel) {
-    var track = $('.reel__track', reel), x = 0, startX = 0, startT = 0, drag = false, max = 0, vel = 0, lastX = 0, raf;
-    function bound() { max = Math.max(0, track.scrollWidth - reel.clientWidth); }
-    function set(v) { x = Math.max(-max, Math.min(0, v)); track.style.transform = 'translate3d(' + x + 'px,0,0)'; }
-    bound(); window.addEventListener('resize', bound);
-    track.addEventListener('pointerdown', function (e) { drag = true; startX = e.clientX; startT = x; vel = 0; lastX = e.clientX; track.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); track.style.transition = 'none'; });
+    var track = $('.reel__track', reel), x = 0, startX = 0, startT = 0, drag = false, max = 0, vel = 0, lastX = 0, raf, top = 0, lastSet = null;
+    function set(v) { x = clamp(v, -max, 0); var r = Math.round(x * 10) / 10; if (r !== lastSet) { lastSet = r; track.style.transform = 'translate3d(' + r + 'px,0,0)'; } }
+    track.addEventListener('pointerdown', function (e) { drag = true; startX = lastX = e.clientX; startT = x; vel = 0; track.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
     track.addEventListener('pointermove', function (e) { if (!drag) return; vel = e.clientX - lastX; lastX = e.clientX; set(startT + (e.clientX - startX)); });
     function up() {
       if (!drag) return; drag = false;
@@ -144,130 +207,133 @@
     }
     track.addEventListener('pointerup', up); track.addEventListener('pointercancel', up);
     track.addEventListener('click', function (e) { if (Math.abs(lastX - startX) > 6) e.preventDefault(); }, true);
-    // scroll parallax: the reel drifts left slightly as it enters
-    if (!reduce) window.addEventListener('scroll', function () {
-      if (drag) return;
-      var r = reel.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > window.innerHeight) return;
-      var p = 1 - r.top / window.innerHeight; // 0 at bottom edge → 1 at top
-      set(-p * Math.min(260, max));
-    }, { passive: true });
+    effects.push({
+      measure: function () { max = Math.max(0, track.scrollWidth - reel.clientWidth); top = docTop(reel); set(x); },
+      frame: function (y) {
+        if (reduce || drag) return;
+        var p = clamp(1 - (top - y) / vh, 0, 1);
+        if (p <= 0 || p >= 1) return;
+        set(-p * Math.min(260, max));
+      }
+    });
   });
 
-  /* ---- photo drift: a slow vertical parallax inside its frame ---- */
-  var drifts = $$('[data-drift]');
-  if (drifts.length && !reduce) {
-    var drift = function () {
-      var vh = window.innerHeight;
-      drifts.forEach(function (img) {
-        var r = img.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > vh) return;
-        var p = (r.top + r.height / 2 - vh / 2) / vh; // -0.5..0.5 across the viewport
-        img.style.setProperty('--dy', (p * -6).toFixed(2) + '%');
-      });
-    };
-    window.addEventListener('scroll', drift, { passive: true }); drift();
-  }
-
-  /* ---- footer wordmark: measured to fill the viewport edge to edge ---- */
-  $$('[data-fit]').forEach(function (el) {
-    function fit() {
-      el.style.fontSize = '100px';
-      var rg = document.createRange(); rg.selectNodeContents(el);
-      var w = rg.getBoundingClientRect().width || el.scrollWidth, target = window.innerWidth - 8;
-      el.style.fontSize = (100 * target / w) + 'px';
-      el.classList.add('is-fit');
-    }
-    document.fonts.ready.then(fit); window.addEventListener('resize', fit); fit();
-  });
-
-  /* ---- industries: horizontal travel driven by vertical scroll ---- */
+  // industries: pinned stage, horizontal travel driven by vertical scroll
   $$('[data-hscroll]').forEach(function (track) {
     if (reduce) return;
-    var pin = track.closest('.inds-pin'), stage = track.closest('.inds-stage'), bar = $('.inds-bar i', pin), cards = $$('.indc', track), max = 0;
-    function size() {
-      max = Math.max(0, track.scrollWidth - stage.clientWidth);
-      pin.style.height = (max + window.innerHeight) + 'px';
-      update();
-    }
-    function update() {
-      var r = pin.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, -r.top / (pin.offsetHeight - window.innerHeight || 1)));
-      track.style.transform = 'translate3d(' + (-p * max) + 'px,0,0)';
-      if (bar) bar.style.setProperty('--p', p.toFixed(3));
-      var cx = window.innerWidth / 2;
-      cards.forEach(function (c) {
-        var b = c.getBoundingClientRect(), d = Math.abs((b.left + b.width / 2) - cx) / window.innerWidth;
-        c.style.setProperty('--s', (1 - Math.min(0.08, d * 0.14)).toFixed(3));
-      });
-    }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', size);
-    document.fonts.ready.then(size); size();
+    var pin = track.closest('.inds-pin'), stage = track.closest('.inds-stage'), bar = $('.inds-bar i', pin), cards = $$('.indc', track);
+    var max = 0, top = 0, span = 1, lastP = -1, centers = [], widths = [];
+    effects.push({
+      measure: function () {
+        max = Math.max(0, track.scrollWidth - stage.clientWidth);
+        pin.style.height = (max + vh) + 'px';
+        top = docTop(pin); span = Math.max(1, max);
+        centers = cards.map(function (c) { return c.offsetLeft + c.offsetWidth / 2; });
+        lastP = -1;
+      },
+      frame: function (y) {
+        var p = clamp((y - top) / span, 0, 1);
+        if (Math.abs(p - lastP) < 0.0005) return; lastP = p;
+        var tx = -p * max;
+        track.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,0,0)';
+        if (bar) bar.style.transform = 'scaleX(' + p.toFixed(3) + ')';
+        var cx = vw / 2 - tx;
+        for (var i = 0; i < cards.length; i++) {
+          var d = Math.abs(centers[i] - cx) / vw;
+          cards[i].style.transform = 'scale(' + (1 - Math.min(0.08, d * 0.14)).toFixed(3) + ')';
+        }
+      }
+    });
   });
+
+  // media showcase: scroll progress picks the screen
+  $$('.show').forEach(function (show) {
+    if (reduce) return;
+    var imgs = $$('.show__screen img', show), steps = $$('.show__steps li', show), dots = $$('.show__dots i', show), cur = -1, top = 0, span = 1;
+    effects.push({
+      measure: function () { top = docTop(show); span = Math.max(1, show.offsetHeight - vh); },
+      frame: function (y) {
+        var p = clamp((y - top) / span, 0, 0.999), i = Math.floor(p * imgs.length);
+        if (i === cur) return; cur = i;
+        imgs.forEach(function (im, k) { im.classList.toggle('is-now', k === i); im.classList.toggle('is-past', k < i); });
+        steps.forEach(function (li, k) { li.classList.toggle('is-now', k === i); });
+        dots.forEach(function (d, k) { d.classList.toggle('is-now', k === i); });
+      }
+    });
+  });
+
+  // one loop for everything above
+  var ticking = false, lastRunY = -1;
+  function frame() {
+    ticking = false;
+    var y = window.scrollY;
+    if (y === lastRunY) return; lastRunY = y;
+    for (var i = 0; i < effects.length; i++) effects[i].frame(y);
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  function measure() {
+    vh = window.innerHeight; vw = window.innerWidth;
+    fitMarks();
+    for (var i = 0; i < effects.length; i++) if (effects[i].measure) effects[i].measure();
+    lastRunY = -1; frame();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  // re-measure when the width changes or the page grows (fonts, images); ignore the mobile address bar's height jitter
+  var rT, lastW = vw, lastH = 0;
+  function onResize() {
+    if (Math.abs(window.innerWidth - lastW) < 2) return;
+    lastW = window.innerWidth; clearTimeout(rT); rT = setTimeout(measure, 120);
+  }
+  window.addEventListener('resize', onResize);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(function () {
+      var h = document.documentElement.scrollHeight;
+      if (Math.abs(h - lastH) < 4) return; lastH = h; clearTimeout(rT); rT = setTimeout(measure, 120);
+    }).observe(document.body);
+  }
+  measure();
+  document.fonts.ready.then(measure);
+  window.addEventListener('load', measure);
 
   /* ---- page transition: lift the curtain once fonts are in ---- */
   Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
     requestAnimationFrame(function () { document.body.classList.add('is-ready'); });
   });
 
-  /* ---- scroll progress line + generic parallax ---- */
-  var prog = $('.progress i'), pxs = $$('[data-parallax]');
-  function onScroll2() {
-    var max = document.documentElement.scrollHeight - window.innerHeight;
-    if (prog) prog.style.setProperty('--p', (max > 0 ? window.scrollY / max : 0).toFixed(4));
-    if (!reduce) pxs.forEach(function (el) {
-      var r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
-      var f = parseFloat(el.getAttribute('data-parallax')) || 0;
-      el.style.transform = 'translate3d(0,' + (window.scrollY * f).toFixed(1) + 'px,0)';
-    });
-  }
-  window.addEventListener('scroll', onScroll2, { passive: true }); onScroll2();
-
-  /* ---- media showcase: progress picks the screen ---- */
-  $$('.show').forEach(function (show) {
-    if (reduce) return;
-    var imgs = $$('.show__screen img', show), steps = $$('.show__steps li', show), dots = $$('.show__dots i', show), cur = -1;
-    function upd() {
-      var r = show.getBoundingClientRect(), span = show.offsetHeight - window.innerHeight;
-      var p = Math.max(0, Math.min(0.999, -r.top / (span || 1)));
-      var i = Math.floor(p * imgs.length);
-      if (i === cur) return; cur = i;
-      imgs.forEach(function (im, k) { im.classList.toggle('is-now', k === i); im.classList.toggle('is-past', k < i); });
-      steps.forEach(function (li, k) { li.classList.toggle('is-now', k === i); });
-      dots.forEach(function (d, k) { d.classList.toggle('is-now', k === i); });
-    }
-    window.addEventListener('scroll', upd, { passive: true }); upd();
-  });
-
-  /* ---- cursor: a dot that follows, grows over links, labels drag areas; magnetic buttons ---- */
+  /* ---- cursor: translate on rAF, scale/colour via CSS on the inner dot; magnetic buttons ---- */
   var cur = $('.cursor');
-  if (cur && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  if (cur && fine && !reduce) {
     document.body.classList.add('has-cursor');
-    var label = $('span', cur), tx = -100, ty = -100, cx = -100, cy = -100, raf2;
+    var label = $('span', cur), tx = -100, ty = -100, cx = -100, cy = -100, raf2 = null, mode = '';
+    function setMode(m, text) {
+      if (m === mode && (!text || text === label.textContent)) return;
+      mode = m; cur.className = 'cursor' + (m ? ' is-' + m : '');
+      if (text) label.textContent = text;
+    }
     document.addEventListener('pointermove', function (e) {
       tx = e.clientX; ty = e.clientY;
-      var t = e.target.closest ? e.target.closest('[data-cursor]') : null;
-      var l = e.target.closest ? e.target.closest('a,button,summary,.row,.indc') : null;
-      cur.classList.toggle('is-label', !!t); cur.classList.toggle('is-link', !t && !!l);
-      if (t) label.textContent = t.getAttribute('data-cursor');
+      var el = e.target, t = el.closest ? el.closest('[data-cursor]') : null;
+      if (t) setMode('label', t.getAttribute('data-cursor'));
+      else setMode(el.closest && el.closest('a,button,summary,.row,.indc') ? 'link' : '');
       if (!raf2) raf2 = requestAnimationFrame(tick);
-    });
+    }, { passive: true });
     document.addEventListener('pointerdown', function () { cur.classList.add('is-down'); });
     document.addEventListener('pointerup', function () { cur.classList.remove('is-down'); });
-    document.addEventListener('mouseleave', function () { tx = -100; ty = -100; });
+    document.documentElement.addEventListener('mouseleave', function () { tx = -100; ty = -100; if (!raf2) raf2 = requestAnimationFrame(tick); });
     function tick() {
-      cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22;
-      cur.style.setProperty('--x', cx.toFixed(1) + 'px'); cur.style.setProperty('--y', cy.toFixed(1) + 'px');
-      raf2 = (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) ? requestAnimationFrame(tick) : null;
+      cx += (tx - cx) * 0.28; cy += (ty - cy) * 0.28;
+      cur.style.transform = 'translate3d(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px,0)';
+      raf2 = (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) ? requestAnimationFrame(tick) : null;
     }
     $$('.btn, .ind').forEach(function (b) {
       b.classList.add('magnet');
+      var r = null;
+      b.addEventListener('pointerenter', function () { r = b.getBoundingClientRect(); });
       b.addEventListener('pointermove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.18).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.28).toFixed(1) + 'px)';
-      });
-      b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+        if (!r) r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.16).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.24).toFixed(1) + 'px)';
+      }, { passive: true });
+      b.addEventListener('pointerleave', function () { r = null; b.style.transform = ''; });
     });
   }
 
@@ -280,13 +346,22 @@
   $$('[data-chat-close]').forEach(function (b) { b.addEventListener('click', function () { setChat(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setChat(false); });
 
-  /* ---- anchors ---- */
+  /* ---- anchors: eased scroll with a fixed duration (CSS smooth scroll fights the scroll effects) ---- */
+  function scrollToY(to) {
+    if (reduce) { window.scrollTo(0, to); return; }
+    var from = window.scrollY, d = to - from, t0 = performance.now(), dur = clamp(Math.abs(d) * 0.4, 500, 1100);
+    (function step(t) {
+      var p = clamp((t - t0) / dur, 0, 1), e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, from + d * e);
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
   $$('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (a.hasAttribute('data-chat-open')) return;
       var t = $(a.getAttribute('href')); if (!t) return;
       e.preventDefault();
-      window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - 24, behavior: reduce ? 'auto' : 'smooth' });
+      scrollToY(docTop(t) - 24);
     });
   });
 
