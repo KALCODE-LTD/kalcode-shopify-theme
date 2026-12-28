@@ -164,13 +164,14 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .card__img{aspect-ratio:5/3}
 [data-drift]{will-change:transform;transform:scale(1.12) translateY(var(--dy,0))}
 .row__s{display:block;margin-top:10px;font-size:14px;color:rgba(244,242,236,.45)}
-.row__k{padding:0;overflow:hidden}
+.row__k{padding:0;overflow:hidden;display:block}
 .row__k img{width:100%;height:100%;object-fit:cover;display:block}
 .indc{padding:14px 14px 20px}
 .indc__img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:calc(var(--r-lg) - 8px);margin-bottom:18px;background:var(--sand)}
 .indc h3,.indc p{padding-inline:6px}
 .indc--accent{background:var(--accent);color:var(--accent-ink);justify-content:center;gap:12px}
-.indc--accent p{color:inherit;opacity:.75}
+.indc--accent h3{color:#fff;padding-top:8px}
+.indc--accent p{color:#fff;opacity:.8}
 
 /* ---- panels ---- */
 .panel{margin-inline:clamp(8px,1vw,16px);border-radius:var(--r-xl);transform:scaleX(.96);transform-origin:center;transition:transform 1s var(--ease)}
