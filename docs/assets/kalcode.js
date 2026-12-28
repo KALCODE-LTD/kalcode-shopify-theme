@@ -169,6 +169,43 @@
     window.addEventListener('scroll', drift, { passive: true }); drift();
   }
 
+  /* ---- footer wordmark: measured to fill the viewport edge to edge ---- */
+  $$('[data-fit]').forEach(function (el) {
+    function fit() {
+      el.style.fontSize = '100px';
+      var rg = document.createRange(); rg.selectNodeContents(el);
+      var w = rg.getBoundingClientRect().width || el.scrollWidth, target = window.innerWidth - 8;
+      el.style.fontSize = (100 * target / w) + 'px';
+      el.classList.add('is-fit');
+    }
+    document.fonts.ready.then(fit); window.addEventListener('resize', fit); fit();
+  });
+
+  /* ---- industries: horizontal travel driven by vertical scroll ---- */
+  $$('[data-hscroll]').forEach(function (track) {
+    if (reduce) return;
+    var pin = track.closest('.inds-pin'), stage = track.closest('.inds-stage'), bar = $('.inds-bar i', pin), cards = $$('.indc', track), max = 0;
+    function size() {
+      max = Math.max(0, track.scrollWidth - stage.clientWidth);
+      pin.style.height = (max + window.innerHeight) + 'px';
+      update();
+    }
+    function update() {
+      var r = pin.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, -r.top / (pin.offsetHeight - window.innerHeight || 1)));
+      track.style.transform = 'translate3d(' + (-p * max) + 'px,0,0)';
+      if (bar) bar.style.setProperty('--p', p.toFixed(3));
+      var cx = window.innerWidth / 2;
+      cards.forEach(function (c) {
+        var b = c.getBoundingClientRect(), d = Math.abs((b.left + b.width / 2) - cx) / window.innerWidth;
+        c.style.setProperty('--s', (1 - Math.min(0.08, d * 0.14)).toFixed(3));
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', size);
+    document.fonts.ready.then(size); size();
+  });
+
   /* ---- chat ---- */
   function setChat(on) {
     document.body.classList.toggle('chat-open', on);
