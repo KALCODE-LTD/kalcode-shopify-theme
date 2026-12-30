@@ -118,9 +118,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .ind:hover .ind__circle{transform:rotate(-8deg) scale(1.04)}
 .ind__t{font-size:clamp(19px,1.6vw,23px);letter-spacing:-.02em;line-height:1.2;color:var(--ink-2)}
 .ind__words{display:grid;overflow:hidden;padding:.08em .06em .18em;margin:-.08em -.06em -.18em;white-space:nowrap;color:var(--ink);font-weight:500}
-.ind__words>span{grid-area:1/1;transform:translateY(110%);transition:transform .7s var(--ease)}
-.ind__words>span.is-now{transform:none}
-.ind__words>span.is-gone{transform:translateY(-110%)}
+.ind__words>span{grid-area:1/1;transform:translateY(110%);transition:none;white-space:nowrap}
+.ind__words>span.is-now{transform:none;transition:transform .7s var(--ease)}
+.ind__words>span.is-gone{transform:translateY(-110%);transition:transform .7s var(--ease)}
+.ind__words{clip-path:inset(0)}
+.ind__t{text-align:left}
 
 /* reel: draggable row of screens */
 .reel{margin-top:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
