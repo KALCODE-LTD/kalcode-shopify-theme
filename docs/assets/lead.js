@@ -71,7 +71,7 @@
 
   // floating mobile button hides while the user scrolls down, like the bar
   var fab = document.querySelector('.fab'), lastY = window.scrollY;
-  if (fab) window.addEventListener('scroll', function () {
-    var y = window.scrollY; fab.classList.toggle('is-hidden', y > lastY + 6 && y > 300); lastY = y;
-  }, { passive: true });
+  if (fab) { fab.classList.add('is-hidden'); window.addEventListener('scroll', function () {
+    var y = window.scrollY; fab.classList.toggle('is-hidden', y < 420 || (y > lastY + 6 && y > 300)); lastY = y;
+  }, { passive: true }); }
 })();
