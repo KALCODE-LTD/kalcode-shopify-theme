@@ -540,3 +540,29 @@ body.chat-open .fab{opacity:0;pointer-events:none}
 .hero .btn--paper .roll>span+span{display:none}
 .hero .btn--paper::after{content:"›";font-size:24px;line-height:1;margin-left:4px}
 @media(hover:hover){.hero .btn--paper:hover{text-decoration:underline}.hero .btn--paper:hover .roll>span:first-child{transform:none}}
+
+/* ---- mobile: sample cards grow to fit, comparison table stacks ---- */
+.scr__k span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.scr__k{gap:12px}
+@media(max-width:899px){
+  .scr--wide{aspect-ratio:auto;min-height:0;width:min(86vw,420px);padding:18px}
+  .scr--wide .mock{margin-top:12px}
+  .scr--wide .scr__foot{margin-top:18px}
+  .scr--wide img+.scr__cap{position:static;margin:-18px;padding:120px 18px 18px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 70%)}
+  .scr--wide:has(img){min-height:240px;justify-content:flex-end}
+  .mock--kanban{grid-template-columns:repeat(2,1fr)}
+  .mock--kanban>div{min-height:72px}
+}
+@media(max-width:720px){
+  .compare-wrap{overflow:visible;padding:8px 20px}
+  .compare{min-width:0;display:block}
+  .compare thead{display:none}
+  .compare tbody,.compare tr{display:block}
+  .compare tr{padding:18px 0;border-top:1px solid var(--line)}
+  .compare tr:first-child{border-top:0}
+  .compare tbody th{display:block;padding:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.01em;border:0;white-space:normal}
+  .compare td{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:6px 0;border:0;font-size:15px}
+  .compare td::before{content:attr(data-th);color:var(--ink-3);font-weight:400}
+  .compare td:last-child{font-weight:500;color:var(--ink)}
+  .compare td:last-child::before{font-weight:400}
+}
