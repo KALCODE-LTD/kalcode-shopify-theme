@@ -329,6 +329,15 @@
     reel.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
   });
 
+  /* ---- platform picker (mobile comparison) ---- */
+  $$('.pick').forEach(function (pk) {
+    var tabs = $$('[data-pick]', pk), panels = $$('[data-panel]', pk);
+    tabs.forEach(function (t) { t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t.getAttribute('data-pick'); });
+    }); });
+  });
+
   /* ---- chat ---- */
   function setChat(on) {
     document.body.classList.toggle('chat-open', on);
