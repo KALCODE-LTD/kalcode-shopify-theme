@@ -70,6 +70,8 @@
   $$('[data-rotate]').forEach(function (el) {
     var words = $$('span', el); if (words.length < 2) return;
     var i = 0; words[0].classList.add('is-now');
+    var setW = function () { el.style.setProperty('--w', Math.ceil(Math.max.apply(null, words.map(function (w) { return w.getBoundingClientRect().width; }))) + 'px'); };
+    setW(); document.fonts.ready.then(setW);
     if (reduce) return;
     setInterval(function () {
       var prev = i; i = (i + 1) % words.length;
@@ -316,6 +318,16 @@
       b.addEventListener('pointerleave', function () { r = null; b.style.transform = ''; });
     });
   }
+
+  /* ---- round prev/next circles for native-scroll reels ---- */
+  $$('.circs').forEach(function (bar) {
+    var sec = bar.closest('section'), reel = sec && $('.reel', sec); if (!reel) return;
+    var prev = $('[data-prev]', bar), next = $('[data-next]', bar);
+    function sync() { prev.disabled = reel.scrollLeft <= 2; next.disabled = reel.scrollLeft + reel.clientWidth >= reel.scrollWidth - 2; }
+    prev.addEventListener('click', function () { reel.scrollBy({ left: -reel.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); });
+    next.addEventListener('click', function () { reel.scrollBy({ left: reel.clientWidth * 0.8, behavior: reduce ? 'auto' : 'smooth' }); });
+    reel.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); sync();
+  });
 
   /* ---- chat ---- */
   function setChat(on) {
